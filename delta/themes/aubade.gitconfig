@@ -1,0 +1,12 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  light = true
+  syntax-theme = Aubade
+  plus-style = "syntax #e0eee9"
+  minus-style = "syntax #f6dfe4"
+  plus-emph-style = "syntax bold #beded4"
+  minus-emph-style = "syntax bold #efbfc8"
+  line-numbers-plus-style = "#2e7d6e" bold
+  line-numbers-minus-style = "#c0303a" bold
+  file-style = "#4a3cc0" bold
+  hunk-header-decoration-style = "#9a8fa8" box

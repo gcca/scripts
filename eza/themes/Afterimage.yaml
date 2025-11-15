@@ -1,0 +1,109 @@
+# Afterimage — based on Ghostty's bundled "Afterimage" theme (light)
+#   background #fff7fb  foreground #211522  cursor #6f356e  selection #ecdde6
+#   red #881f3b/#932746  green #175b36/#155735  yellow #695000/#624900
+#   blue #1a478e/#143b77  magenta #623080/#693889  cyan #005765/#004956
+#   black #332a33  br.black #504650  white #403640  br.white #4a404a
+#   derived: comment #8a7888  muted #a898a6  line #f6ecf2  faint #d9c9d4
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#211522" }
+  directory: { foreground: "#1a478e", is_bold: true }
+  symlink: { foreground: "#005765" }
+  pipe: { foreground: "#695000" }
+  block_device: { foreground: "#624900", is_bold: true }
+  char_device: { foreground: "#624900" }
+  socket: { foreground: "#693889" }
+  special: { foreground: "#695000" }
+  executable: { foreground: "#175b36", is_bold: true }
+  mount_point: { foreground: "#143b77", is_underline: true }
+
+perms:
+  user_read: { foreground: "#695000" }
+  user_write: { foreground: "#881f3b" }
+  user_execute_file: { foreground: "#175b36", is_bold: true }
+  user_execute_other: { foreground: "#175b36" }
+  group_read: { foreground: "#624900" }
+  group_write: { foreground: "#932746" }
+  group_execute: { foreground: "#155735" }
+  other_read: { foreground: "#8a7888" }
+  other_write: { foreground: "#881f3b", is_bold: true }
+  other_execute: { foreground: "#155735" }
+  special_user_file: { foreground: "#623080", is_bold: true }
+  special_other: { foreground: "#693889" }
+  attribute: { foreground: "#a898a6" }
+
+size:
+  major: { foreground: "#005765" }
+  minor: { foreground: "#004956" }
+  number_byte: { foreground: "#8a7888" }
+  number_kilo: { foreground: "#005765" }
+  number_mega: { foreground: "#1a478e" }
+  number_giga: { foreground: "#623080", is_bold: true }
+  number_huge: { foreground: "#881f3b", is_bold: true }
+  unit_byte: { foreground: "#a898a6" }
+  unit_kilo: { foreground: "#005765" }
+  unit_mega: { foreground: "#1a478e" }
+  unit_giga: { foreground: "#623080" }
+  unit_huge: { foreground: "#881f3b" }
+
+users:
+  user_you: { foreground: "#695000", is_bold: true }
+  user_root: { foreground: "#881f3b", is_bold: true }
+  user_other: { foreground: "#693889" }
+  group_yours: { foreground: "#624900" }
+  group_root: { foreground: "#932746" }
+  group_other: { foreground: "#8a7888" }
+
+links:
+  normal: { foreground: "#005765" }
+  multi_link_file: { foreground: "#004956", is_bold: true }
+
+git:
+  new: { foreground: "#175b36", is_bold: true }
+  modified: { foreground: "#695000" }
+  deleted: { foreground: "#881f3b", is_bold: true }
+  renamed: { foreground: "#1a478e" }
+  typechange: { foreground: "#623080" }
+  ignored: { foreground: "#a898a6" }
+  conflicted: { foreground: "#932746", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#175b36" }
+  branch_other: { foreground: "#623080" }
+  git_clean: { foreground: "#155735" }
+  git_dirty: { foreground: "#881f3b" }
+
+security_context:
+  colon: { foreground: "#a898a6" }
+  user: { foreground: "#1a478e" }
+  role: { foreground: "#623080" }
+  typ: { foreground: "#8a7888" }
+  range: { foreground: "#005765" }
+
+file_type:
+  image: { foreground: "#693889" }
+  video: { foreground: "#623080" }
+  music: { foreground: "#005765" }
+  lossless: { foreground: "#004956" }
+  crypto: { foreground: "#881f3b", is_bold: true }
+  document: { foreground: "#403640" }
+  compressed: { foreground: "#932746", is_italic: true }
+  temp: { foreground: "#a898a6" }
+  compiled: { foreground: "#8a7888" }
+  build: { foreground: "#695000", is_underline: true }
+  source: { foreground: "#143b77" }
+
+punctuation: { foreground: "#a898a6" }
+date: { foreground: "#143b77" }
+inode: { foreground: "#8a7888" }
+blocks: { foreground: "#8a7888" }
+header: { foreground: "#6f356e", is_underline: true }
+octal: { foreground: "#695000" }
+flags: { foreground: "#693889" }
+
+symlink_path: { foreground: "#005765" }
+control_char: { foreground: "#932746" }
+broken_symlink: { foreground: "#fff7fb", background: "#881f3b" }
+broken_path_overlay: { foreground: "#881f3b", is_underline: true }

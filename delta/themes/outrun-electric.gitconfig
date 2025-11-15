@@ -1,0 +1,11 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  dark = true
+  syntax-theme = Outrun Electric
+  plus-style = "syntax #1d231b"
+  minus-style = "syntax #281025"
+  plus-emph-style = "syntax bold #343e19"
+  minus-emph-style = "syntax bold #46152b"
+  line-numbers-plus-style = "#a7da1e"
+  line-numbers-minus-style = "#e61f44"
+  file-style = "#1ea8fc" bold

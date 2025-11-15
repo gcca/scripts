@@ -1,0 +1,104 @@
+# Based on Ghostty’s bundled Aubade theme.
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#3a3340" }
+  directory: { foreground: "#4a3cc0", is_bold: true }
+  symlink: { foreground: "#ae3f84" }
+  pipe: { foreground: "#8c610c" }
+  block_device: { foreground: "#75500a", is_bold: true }
+  char_device: { foreground: "#75500a" }
+  socket: { foreground: "#763ba7" }
+  special: { foreground: "#8c610c" }
+  executable: { foreground: "#2e7d6e", is_bold: true }
+  mount_point: { foreground: "#3d329e", is_underline: true }
+
+perms:
+  user_read: { foreground: "#8c610c" }
+  user_write: { foreground: "#c0303a" }
+  user_execute_file: { foreground: "#2e7d6e", is_bold: true }
+  user_execute_other: { foreground: "#2e7d6e" }
+  group_read: { foreground: "#75500a" }
+  group_write: { foreground: "#a82435" }
+  group_execute: { foreground: "#226455" }
+  other_read: { foreground: "#6f637a" }
+  other_write: { foreground: "#c0303a", is_bold: true }
+  other_execute: { foreground: "#226455" }
+  special_user_file: { foreground: "#8a4bc0", is_bold: true }
+  special_other: { foreground: "#763ba7" }
+  attribute: { foreground: "#7a6d83" }
+
+size:
+  major: { foreground: "#ae3f84" }
+  minor: { foreground: "#993374" }
+  number_byte: { foreground: "#6f637a" }
+  number_kilo: { foreground: "#ae3f84" }
+  number_mega: { foreground: "#4a3cc0" }
+  number_giga: { foreground: "#8a4bc0", is_bold: true }
+  number_huge: { foreground: "#c0303a", is_bold: true }
+  unit_byte: { foreground: "#7a6d83" }
+  unit_kilo: { foreground: "#ae3f84" }
+  unit_mega: { foreground: "#4a3cc0" }
+  unit_giga: { foreground: "#8a4bc0" }
+  unit_huge: { foreground: "#c0303a" }
+
+users:
+  user_you: { foreground: "#8c610c", is_bold: true }
+  user_root: { foreground: "#c0303a", is_bold: true }
+  user_other: { foreground: "#763ba7" }
+  group_yours: { foreground: "#75500a" }
+  group_root: { foreground: "#a82435" }
+  group_other: { foreground: "#6f637a" }
+
+links:
+  normal: { foreground: "#ae3f84" }
+  multi_link_file: { foreground: "#993374", is_bold: true }
+
+git:
+  new: { foreground: "#2e7d6e", is_bold: true }
+  modified: { foreground: "#8c610c" }
+  deleted: { foreground: "#c0303a", is_bold: true }
+  renamed: { foreground: "#4a3cc0" }
+  typechange: { foreground: "#8a4bc0" }
+  ignored: { foreground: "#7a6d83" }
+  conflicted: { foreground: "#a82435", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#2e7d6e" }
+  branch_other: { foreground: "#8a4bc0" }
+  git_clean: { foreground: "#226455" }
+  git_dirty: { foreground: "#c0303a" }
+
+security_context:
+  colon: { foreground: "#7a6d83" }
+  user: { foreground: "#4a3cc0" }
+  role: { foreground: "#8a4bc0" }
+  typ: { foreground: "#6f637a" }
+  range: { foreground: "#ae3f84" }
+
+file_type:
+  image: { foreground: "#763ba7" }
+  video: { foreground: "#8a4bc0" }
+  music: { foreground: "#ae3f84" }
+  lossless: { foreground: "#993374" }
+  crypto: { foreground: "#c0303a", is_bold: true }
+  document: { foreground: "#473d50" }
+  compressed: { foreground: "#a82435", is_italic: true }
+  temp: { foreground: "#7a6d83" }
+  compiled: { foreground: "#6f637a" }
+  build: { foreground: "#8c610c", is_underline: true }
+  source: { foreground: "#3d329e" }
+
+punctuation: { foreground: "#7a6d83" }
+date: { foreground: "#3d329e" }
+inode: { foreground: "#6f637a" }
+blocks: { foreground: "#6f637a" }
+header: { foreground: "#ae3f84", is_underline: true }
+octal: { foreground: "#8c610c" }
+flags: { foreground: "#763ba7" }
+
+symlink_path: { foreground: "#ae3f84" }
+control_char: { foreground: "#a82435" }
+broken_symlink: { foreground: "#fbf6fb", background: "#c0303a" }
+broken_path_overlay: { foreground: "#c0303a", is_underline: true }

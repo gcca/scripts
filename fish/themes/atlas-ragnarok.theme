@@ -1,0 +1,21 @@
+# name: Atlas Ragnarok
+# preferred_background: 000000
+fish_color_normal ffffff
+fish_color_command 60a5fa
+fish_color_keyword 60a5fa
+fish_color_quote 99ffe4
+fish_color_redirection 60a5fa
+fish_color_end 60a5fa
+fish_color_error ff8080 --bold
+fish_color_param ffffff
+fish_color_comment a0a0a0
+fish_color_operator 60a5fa
+fish_color_escape 99ffe4
+fish_color_autosuggestion a0a0a0
+fish_color_selection --background=1e3a5f
+fish_color_search_match --background=1e3a5f
+fish_color_cancel --reverse
+fish_pager_color_prefix 60a5fa --bold
+fish_pager_color_completion ffffff
+fish_pager_color_description a0a0a0
+fish_pager_color_selected_background --background=1e3a5f

@@ -1,0 +1,6 @@
+# gcca-theme delta theme: catppuccin
+# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
+[delta]
+  features = side-by-side navigate decorations line-numbers gruvmax-fang
+  dark = true
+  syntax-theme = Catppuccin Mocha

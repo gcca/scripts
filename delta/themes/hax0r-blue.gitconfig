@@ -1,0 +1,24 @@
+# gcca-theme delta theme: hax0r-blue
+# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  # Ghostty "HaX0R Blue" (dark, monochrome blue). bat theme: Hax0R-Blue.
+  dark = true
+  syntax-theme = Hax0R-Blue
+  plus-style = "syntax #06303a"
+  minus-style = "syntax #22183a"
+  plus-emph-style = "syntax bold #0a4f5e"
+  minus-emph-style = "syntax bold #3a2a5e"
+  line-numbers-plus-style = "#6fd0ff" bold
+  line-numbers-minus-style = "#c1e4ff" bold
+  line-numbers-zero-style = "#484157"
+  line-numbers-left-style = "#1d5f8a"
+  line-numbers-right-style = "#1d5f8a"
+  file-style = "#fefefe" bold
+  file-decoration-style = "#1d5f8a" ul
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#1d5f8a" box
+  hunk-header-file-style = "#6fd0ff"
+  hunk-header-line-number-style = "#c1e4ff"
+  commit-style = "#00b3f7" bold
+  commit-decoration-style = "#00b3f7" ol

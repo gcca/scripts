@@ -1,0 +1,117 @@
+# Hax0R Blue — eza theme
+# Based on the "HaX0R Blue" terminal scheme from iTerm2-Color-Schemes
+# https://github.com/mbadolato/iTerm2-Color-Schemes
+#
+# Source palette:
+#   background  #010515    foreground  #11b7ff
+#   black       #010921    br. black   #484157
+#   blue (1-6)  #10b6ff    br. blue    #00b3f7
+#   white       #fafafa    br. white   #fefefe
+#   selection   #c1e4ff
+#
+# The original scheme is monochrome blue. To keep eza readable, the
+# palette is extended with a few derived blue tints/shades:
+#   #6fd0ff (light)  #0a7fb3 (dim)  #1d5f8a (deep)  #2a3550 (muted)
+
+colourful: true
+
+filekinds:
+  normal: { foreground: "#11b7ff" }
+  directory: { foreground: "#fefefe", is_bold: true }
+  symlink: { foreground: "#c1e4ff" }
+  pipe: { foreground: "#484157" }
+  block_device: { foreground: "#6fd0ff" }
+  char_device: { foreground: "#6fd0ff" }
+  socket: { foreground: "#484157" }
+  special: { foreground: "#0a7fb3" }
+  executable: { foreground: "#00b3f7", is_bold: true }
+  mount_point: { foreground: "#c1e4ff", is_underline: true }
+
+perms:
+  user_read: { foreground: "#6fd0ff" }
+  user_write: { foreground: "#00b3f7" }
+  user_execute_file: { foreground: "#fefefe", is_bold: true }
+  user_execute_other: { foreground: "#fefefe" }
+  group_read: { foreground: "#0a7fb3" }
+  group_write: { foreground: "#10b6ff" }
+  group_execute: { foreground: "#c1e4ff" }
+  other_read: { foreground: "#1d5f8a" }
+  other_write: { foreground: "#fafafa", is_bold: true }
+  other_execute: { foreground: "#6fd0ff" }
+  special_user_file: { foreground: "#fefefe", is_bold: true }
+  special_other: { foreground: "#c1e4ff" }
+  attribute: { foreground: "#484157" }
+
+size:
+  major: { foreground: "#6fd0ff" }
+  minor: { foreground: "#0a7fb3" }
+  number_byte: { foreground: "#1d5f8a" }
+  number_kilo: { foreground: "#0a7fb3" }
+  number_mega: { foreground: "#10b6ff" }
+  number_giga: { foreground: "#6fd0ff", is_bold: true }
+  number_huge: { foreground: "#fefefe", is_bold: true }
+  unit_byte: { foreground: "#1d5f8a" }
+  unit_kilo: { foreground: "#0a7fb3" }
+  unit_mega: { foreground: "#10b6ff" }
+  unit_giga: { foreground: "#6fd0ff" }
+  unit_huge: { foreground: "#fefefe" }
+
+users:
+  user_you: { foreground: "#00b3f7" }
+  user_root: { foreground: "#fefefe", is_bold: true }
+  user_other: { foreground: "#0a7fb3" }
+  group_yours: { foreground: "#6fd0ff" }
+  group_root: { foreground: "#fafafa" }
+  group_other: { foreground: "#1d5f8a" }
+
+links:
+  normal: { foreground: "#6fd0ff" }
+  multi_link_file: { foreground: "#c1e4ff" }
+
+git:
+  new: { foreground: "#00b3f7", is_bold: true }
+  modified: { foreground: "#6fd0ff" }
+  deleted: { foreground: "#fefefe", is_bold: true }
+  renamed: { foreground: "#c1e4ff" }
+  typechange: { foreground: "#c1e4ff" }
+  ignored: { foreground: "#484157" }
+  conflicted: { foreground: "#fafafa", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#0a7fb3" }
+  branch_other: { foreground: "#6fd0ff" }
+  git_clean: { foreground: "#2a3550" }
+  git_dirty: { foreground: "#00b3f7" }
+
+security_context:
+  colon: { foreground: "#484157" }
+  user: { foreground: "#0a7fb3" }
+  role: { foreground: "#10b6ff" }
+  typ: { foreground: "#1d5f8a" }
+  range: { foreground: "#6fd0ff" }
+
+file_type:
+  image: { foreground: "#6fd0ff" }
+  video: { foreground: "#c1e4ff" }
+  music: { foreground: "#0a7fb3" }
+  lossless: { foreground: "#1d5f8a" }
+  crypto: { foreground: "#fefefe", is_bold: true }
+  document: { foreground: "#11b7ff" }
+  compressed: { foreground: "#c1e4ff", is_italic: true }
+  temp: { foreground: "#484157" }
+  compiled: { foreground: "#484157" }
+  build: { foreground: "#fafafa", is_underline: true }
+  source: { foreground: "#00b3f7" }
+
+punctuation: { foreground: "#2a3550" }
+date: { foreground: "#0a7fb3" }
+inode: { foreground: "#484157" }
+blocks: { foreground: "#484157" }
+header: { foreground: "#c1e4ff", is_underline: true }
+octal: { foreground: "#6fd0ff" }
+flags: { foreground: "#0a7fb3" }
+
+symlink_path: { foreground: "#6fd0ff" }
+control_char: { foreground: "#c1e4ff" }
+broken_symlink: { foreground: "#fefefe", background: "#1d5f8a" }
+broken_path_overlay: { foreground: "#fefefe", is_underline: true }
