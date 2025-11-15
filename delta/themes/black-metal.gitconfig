@@ -1,0 +1,11 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  dark = true
+  syntax-theme = Black Metal
+  plus-style = "syntax #182727"
+  minus-style = "syntax #321e21"
+  plus-emph-style = "syntax bold #27433e"
+  minus-emph-style = "syntax bold #503135"
+  line-numbers-plus-style = "#dd9999"
+  line-numbers-minus-style = "#a06666"
+  file-style = "#aaaaaa" bold

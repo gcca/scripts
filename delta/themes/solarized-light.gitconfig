@@ -1,0 +1,8 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  light = true
+  syntax-theme = Solarized (light)
+  plus-style = "syntax #e6efcf"
+  minus-style = "syntax #f8e1d8"
+  plus-emph-style = "syntax bold #ccdca8"
+  minus-emph-style = "syntax bold #efc4b8"

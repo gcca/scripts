@@ -1,0 +1,6 @@
+# gcca-theme delta theme: solarized
+# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
+[delta]
+  features = side-by-side navigate decorations line-numbers mantis-shrimp-lite
+  dark = true
+  syntax-theme = Solarized (dark)

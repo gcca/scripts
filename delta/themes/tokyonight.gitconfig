@@ -1,0 +1,28 @@
+# gcca-theme delta theme: tokyonight
+# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  # Colors from tokyonight.nvim extras/delta/tokyonight_night.gitconfig. bat theme: tokyonight_night.
+  dark = true
+  syntax-theme = tokyonight_night
+  minus-style                   = syntax "#4a272f"
+  minus-non-emph-style          = syntax "#4a272f"
+  minus-emph-style              = syntax "#713137"
+  minus-empty-line-marker-style = syntax "#4a272f"
+  line-numbers-minus-style      = "#914c54"
+  plus-style                    = syntax "#243e4a"
+  plus-non-emph-style           = syntax "#243e4a"
+  plus-emph-style               = syntax "#2c5a66"
+  plus-empty-line-marker-style  = syntax "#243e4a"
+  line-numbers-plus-style       = "#449dab"
+  line-numbers-zero-style       = "#3b4261"
+  line-numbers-left-style       = "#565f89"
+  line-numbers-right-style      = "#565f89"
+  file-style                    = "#7aa2f7" bold
+  file-decoration-style         = "#3b4261" ul
+  hunk-header-style             = file line-number syntax
+  hunk-header-decoration-style  = "#3b4261" box
+  hunk-header-file-style        = "#bb9af7"
+  hunk-header-line-number-style = "#e0af68"
+  commit-style                  = "#ff9e64" bold
+  commit-decoration-style       = "#ff9e64" ol

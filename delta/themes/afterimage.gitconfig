@@ -1,0 +1,24 @@
+# gcca-theme delta theme: afterimage
+# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  # Ghostty "Afterimage" (light). bat theme: Afterimage.
+  light = true
+  syntax-theme = Afterimage
+  plus-style = "syntax #dcefe2"
+  minus-style = "syntax #f9dde5"
+  plus-emph-style = "syntax bold #b5dcc2"
+  minus-emph-style = "syntax bold #f0b9c8"
+  line-numbers-plus-style = "#175b36" bold
+  line-numbers-minus-style = "#881f3b" bold
+  line-numbers-zero-style = "#a898a6"
+  line-numbers-left-style = "#6f356e"
+  line-numbers-right-style = "#6f356e"
+  file-style = "#623080" bold
+  file-decoration-style = "#d9c9d4" ul
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#d9c9d4" box
+  hunk-header-file-style = "#1a478e"
+  hunk-header-line-number-style = "#695000"
+  commit-style = "#6f356e" bold
+  commit-decoration-style = "#6f356e" ol

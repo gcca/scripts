@@ -1,0 +1,21 @@
+# name: Black Metal
+# preferred_background: 000000
+fish_color_normal c1c1c1
+fish_color_command aaaaaa
+fish_color_keyword aaaaaa
+fish_color_quote dd9999
+fish_color_redirection aaaaaa
+fish_color_end aaaaaa
+fish_color_error a06666 --bold
+fish_color_param c1c1c1
+fish_color_comment 888888
+fish_color_operator aaaaaa
+fish_color_escape dd9999
+fish_color_autosuggestion 888888
+fish_color_selection --background=404040
+fish_color_search_match --background=404040
+fish_color_cancel --reverse
+fish_pager_color_prefix aaaaaa --bold
+fish_pager_color_completion c1c1c1
+fish_pager_color_description 888888
+fish_pager_color_selected_background --background=404040
