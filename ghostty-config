@@ -38,7 +38,7 @@ font-size              = 15
 font-feature           = calt
 font-thicken           = true
 font-thicken-strength  = 20
-foreground              = #ffffff
+# foreground              = #ffffff
 
 copy-on-select          = true
 mouse-hide-while-typing = true
@@ -46,12 +46,12 @@ mouse-hide-while-typing = true
 desktop-notifications = false
 bell-features = audio,title,attention
 
-quick-terminal-position = top
-quick-terminal-size     = 35%
+# quick-terminal-position = top
+# quick-terminal-size     = 35%
 
 macos-option-as-alt = left
 
-background-opacity = 0.97
-background-blur = macos-glass-clear
+# background-opacity = 0.97
+# background-blur = macos-glass-clear
 
-unfocused-split-opacity = 0.6
+# unfocused-split-opacity = 0.2

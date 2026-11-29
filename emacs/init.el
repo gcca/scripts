@@ -25,7 +25,16 @@
 
 ;;; Package management
 
-(setq straight-check-for-modifications '(check-on-save find-when-checking))
+(setq straight-check-for-modifications '(check-on-save find-when-checking)
+      ;; Shallow clones: some packages live in huge repos (otp, protobuf,
+      ;; cmake) where full history is hundreds of MB for one .el file.
+      straight-vc-git-default-clone-depth 1
+      ;; Never install ELPA copies of libraries Emacs 31 ships; a dependency
+      ;; (e.g. ocaml-eglot -> jsonrpc) would otherwise shadow the newer
+      ;; built-in that the built-in eglot is written against.
+      straight-built-in-pseudo-packages
+      '(emacs nadvice python image-mode project flymake xref eglot eldoc
+        jsonrpc seq which-key let-alist external-completion track-changes))
 (defvar bootstrap-version)
 (let ((bootstrap-file
        (expand-file-name
@@ -207,7 +216,9 @@ relative to the project root (falling back to the absolute path)."
   :demand t
   :config
   (setq undo-fu-session-directory
-        (expand-file-name "undo" user-emacs-directory))
+        (expand-file-name "undo" user-emacs-directory)
+        ;; Default 'gz pipes every save/open through gzip (jka-compr).
+        undo-fu-session-compression nil)
   (make-directory undo-fu-session-directory t)
   (undo-fu-session-global-mode))
 
@@ -219,8 +230,10 @@ relative to the project root (falling back to the absolute path)."
 (add-hook 'text-mode-hook #'display-line-numbers-mode)
 ;; Typing replaces the active region (needed for multi-cursor rename flows).
 (delete-selection-mode 1)
+(setq recentf-exclude '("/straight/repos/" "/backup/" "/undo/")
+      ;; Skip stat-ing every entry at startup; use M-x recentf-cleanup.
+      recentf-auto-cleanup 'never)
 (recentf-mode 1)
-(setq recentf-exclude '("/straight/repos/" "/backup/" "/undo/"))
 (savehist-mode 1)
 (save-place-mode 1)
 (setq history-delete-duplicates t
@@ -388,7 +401,14 @@ walk the history."
 
 ;;;; File navigation
 
-(global-set-key (kbd "C-c o") #'ff-find-other-file)
+(defun gcca/ff-find-other-file (&optional in-other-window)
+  "Like `ff-find-other-file' but ignore `#include' at point.
+Always switch by extension (.cpp <-> .hpp).  Setting `ff-ignore-include'
+does not work: `ff-find-other-file' let-binds it to its own argument."
+  (interactive "P")
+  (ff-find-other-file in-other-window t))
+
+(global-set-key (kbd "C-c o") #'gcca/ff-find-other-file)
 
 (defun gcca/save-buffer-no-fmt ()
   "Save current buffer without running `before-save-hook' (no fmt/cleanup)."
@@ -597,7 +617,16 @@ but Go to Definition/Declaration for stdlib symbols returns nothing."
   (setq eglot-autoshutdown t
         ;; Allow M-. into files outside the project (e.g. node_modules / deps).
         eglot-extend-to-xref t
-        eglot-ignored-server-capabilities '(:inlayHintProvider))
+        ;; documentHighlight: a request on every cursor stop just to
+        ;; highlight the symbol at point.
+        eglot-ignored-server-capabilities '(:inlayHintProvider
+                                            :documentHighlightProvider)
+        ;; Code-action indicators send a codeAction request on every
+        ;; cursor move.  Use M-x eglot-code-actions on demand instead.
+        eglot-code-action-indications nil
+        ;; Don't log/pretty-print every JSON-RPC message.  For debugging,
+        ;; set :size to e.g. 2000000 and restart the server.
+        eglot-events-buffer-config '(:size 0 :format full))
   (setq-default eglot-workspace-configuration
                 #'gcca/eglot-workspace-configuration)
   (cl-defmethod eglot-client-capabilities :around (_server)
@@ -1120,7 +1149,9 @@ file-visiting buffer, `--assume-filename' enables project config discovery."
   ;; A 2px periodic bar. The default bitmap is also thin, but its face
   ;; background is painted across the whole fringe, which reads as a block.
   (define-fringe-bitmap 'gcca/diff-hl-bmp-bar [3] 1 2 '(left periodic))
-  (setq diff-hl-fringe-bmp-function (lambda (_type _pos) 'gcca/diff-hl-bmp-bar))
+  (setq diff-hl-fringe-bmp-function (lambda (_type _pos) 'gcca/diff-hl-bmp-bar)
+        ;; Run `git diff' without blocking Emacs on every save/revert.
+        diff-hl-update-async t)
   (global-diff-hl-mode)
   :config
   ;; Fringe indicators are invisible on TTY; use the margin instead.
@@ -1177,10 +1208,7 @@ file-visiting buffer, `--assume-filename' enables project config discovery."
   :demand t
   :init
   (setq cape-dabbrev-check-other-buffers nil)
-  (add-hook 'eglot-managed-mode-hook #'gcca/cape-eglot-capf-setup)
-  :config
-  ;; Bust Eglot CAPF cache so completions stay fresh while typing.
-  (advice-add 'eglot-completion-at-point :around #'cape-wrap-buster))
+  (add-hook 'eglot-managed-mode-hook #'gcca/cape-eglot-capf-setup))
 
 ;;; Minibuffer
 
