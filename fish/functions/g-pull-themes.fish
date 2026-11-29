@@ -4,21 +4,20 @@ function g-pull-themes -d "Download themes for fish and kitty and …"
 
   wget https://raw.githubusercontent.com/dandavison/delta/main/themes.gitconfig -O ~/.config/delta/themes.gitconfig
 
-
   brew install --cask \
+    font-commit-mono \
+    font-fira-code \
+    font-geist-mono \
     font-iosevka \
+    font-iosevka-nerd-font \
     font-iosevka-slab \
     font-iosevka-ss07 \
     font-iosevka-ss08 \
     font-iosevka-ss14 \
-    font-iosevka-nerd-font \
     font-iosevka-term-nerd-font \
     font-iosevka-term-slab-nerd-font \
-    font-victor-mono \
     font-jetbrains-mono \
-    font-fira-code \
     font-monaspace \
-    font-commit-mono \
-    font-geist-mono
+    font-victor-mono
 
 end
