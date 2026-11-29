@@ -41,18 +41,30 @@
 	process = git-lfs filter-process
 	required = true
 [delta]
-  features = side-by-side navigate decorations line-numbers dark mantis-shrimp-lite
+  features = side-by-side navigate decorations line-numbers mantis-shrimp-lite
+  dark = false
+  light = true
   true-color = always
-  plus-style = "syntax #012800"
-  minus-style = "syntax #340001"
-  plus-emph-style = "syntax #012800"
-  minus-emph-style = "syntax #340001"
-  zero-style = normal
+  # plus-style = "syntax #012800"
+  # minus-style = "syntax #340001"
+  # plus-emph-style = "syntax #012800"
+  # minus-emph-style = "syntax #340000"
+  syntax-theme = Solarized (light)
+  plus-style = "syntax #e6efcc"
+  minus-style = "syntax #f8e0d6"
+  plus-emph-style = "syntax bold #cde0a0"
+  minus-emph-style = "syntax bold #f0bcaa"
+  line-numbers-plus-style = "#859900" bold
+  line-numbers-minus-style = "#dc322f" bold
+  line-numbers-zero-style = "#93a1a1"
+  line-numbers-left-style = "#268bd2"
+  line-numbers-right-style = "#268bd2"
+  zero-style = syntax
 [include]
 	path = ~/.config/delta/themes.gitconfig
 [credential "https://origin.cursor.com/git"]
-	helper = 
+	helper =
 	helper = !/Users/gcca/.local/bin/origin credential-helper
 [credential "https://origin.cursor.com"]
-	helper = 
+	helper =
 	helper = !/Users/gcca/.local/bin/origin credential-helper

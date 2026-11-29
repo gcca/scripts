@@ -55,9 +55,9 @@ if status is-interactive
     #: {{{ Eza
     if command -q eza
         alias ls='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first'
-        alias ll='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first -l --git -h'
-        alias la='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first -a'
-        alias lla='eza --color=always --color-scale=all --color-scale-mode=gradient --icons=always --group-directories-first -a -l --git -h'
+        alias ll='eza --color=always --color-scale-mode=gradient --icons=always --group-directories-first -l --git -h'
+        alias la='eza --color=always --color-scale-mode=gradient --icons=always --group-directories-first -a'
+        alias lla='eza --color=always --color-scale-mode=gradient --icons=always --group-directories-first -a -l --git -h'
         set -x EZA_CONFIG_DIR ~/.config/eza
     end
     #: }}} Eza

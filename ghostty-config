@@ -4,7 +4,8 @@
 command = direct:/opt/homebrew/bin/fish -lP
 
 # theme = light: TokyoNight Night,dark: Firefly Traditional
-theme = Sea Shells
+theme = Afterimage
+# Sea Shells
 
 scrollback-limit = 50000000
 
@@ -32,18 +33,20 @@ window-padding-color     = extend
 quit-after-last-window-closed = true
 confirm-close-surface         = true
 
-font-family            = "Iosevka Term SS08"
-font-family            = "IosevkaTerm Nerd Font Mono"
-font-size              = 15
-font-feature           = calt
-font-thicken           = true
-font-thicken-strength  = 20
+# font-family            = "Iosevka Term SS08"
+# font-family            = "IosevkaTerm Nerd Font Mono"
+font-family            = "Victor Mono"
+font-style             = "SemiBold"
+font-size              = 13
+# font-feature           = calt
+# font-thicken           = true
+# font-thicken-strength  = 20
 # foreground              = #ffffff
 
 copy-on-select          = true
 mouse-hide-while-typing = true
 
-desktop-notifications = false
+desktop-notifications = true
 bell-features = audio,title,attention
 
 # quick-terminal-position = top
