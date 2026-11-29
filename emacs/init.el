@@ -619,8 +619,11 @@ but Go to Definition/Declaration for stdlib symbols returns nothing."
         eglot-extend-to-xref t
         ;; documentHighlight: a request on every cursor stop just to
         ;; highlight the symbol at point.
+        ;; semanticTokens: clangd replies ~1s after open and recolors the
+        ;; buffer over tree-sitter's highlighting; keep tree-sitter colors.
         eglot-ignored-server-capabilities '(:inlayHintProvider
-                                            :documentHighlightProvider)
+                                            :documentHighlightProvider
+                                            :semanticTokensProvider)
         ;; Code-action indicators send a codeAction request on every
         ;; cursor move.  Use M-x eglot-code-actions on demand instead.
         eglot-code-action-indications nil
