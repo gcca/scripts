@@ -1,0 +1,50 @@
+colourful: true
+
+filekinds:
+  normal: { foreground: "#f2f3f7" }
+  directory: { foreground: "#1ea8fc", is_bold: true }
+  symlink: { foreground: "#42c6ff" }
+  executable: { foreground: "#a7da1e", is_bold: true }
+  pipe: { foreground: "#ffd400" }
+  socket: { foreground: "#a875ff" }
+  block_device: { foreground: "#df85ff" }
+  char_device: { foreground: "#df85ff" }
+  special: { foreground: "#ff2afc" }
+  mount_point: { foreground: "#42c6ff", is_underline: true }
+
+perms:
+  user_read: { foreground: "#a7da1e" }
+  user_write: { foreground: "#ffd400" }
+  user_execute_file: { foreground: "#1ea8fc", is_bold: true }
+  user_execute_other: { foreground: "#42c6ff" }
+  group_read: { foreground: "#919ad9" }
+  group_write: { foreground: "#ffd400" }
+  group_execute: { foreground: "#42c6ff" }
+  other_read: { foreground: "#7984d1" }
+  other_write: { foreground: "#ffd400", is_bold: true }
+  other_execute: { foreground: "#42c6ff" }
+  special_user_file: { foreground: "#ff2afc", is_bold: true }
+  special_other: { foreground: "#a875ff" }
+  attribute: { foreground: "#7984d1" }
+
+git:
+  new: { foreground: "#a7da1e", is_bold: true }
+  modified: { foreground: "#ffd400" }
+  deleted: { foreground: "#e61f44" }
+  renamed: { foreground: "#42c6ff" }
+  typechange: { foreground: "#df85ff" }
+  ignored: { foreground: "#546a90" }
+  conflicted: { foreground: "#ff2afc", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#7984d1" }
+  branch_other: { foreground: "#42c6ff" }
+  git_clean: { foreground: "#a7da1e" }
+  git_dirty: { foreground: "#ffd400" }
+
+date: { foreground: "#7984d1" }
+header: { foreground: "#42c6ff", is_underline: true }
+punctuation: { foreground: "#546a90" }
+symlink_path: { foreground: "#42c6ff" }
+broken_symlink: { foreground: "#e61f44", is_bold: true }
+broken_path_overlay: { foreground: "#e61f44", is_underline: true }

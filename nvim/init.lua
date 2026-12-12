@@ -490,7 +490,7 @@ for _, k in ipairs({
 end
 --: }}} Snacks
 
-vim.cmd.colorscheme("solarized-light")
+vim.cmd.colorscheme("aubade")
 
 --: {{{ Status Sign Fold Nr
 

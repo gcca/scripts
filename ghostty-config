@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = iTerm2 Solarized Light
+theme = Aubade
 
 scrollback-limit = 50000000
 
@@ -35,8 +35,8 @@ confirm-close-surface         = true
 # font-style             = "Medium"
 # font-family            = "IosevkaTerm Nerd Font Mono"
 font-family            = "Fira Code"
-font-style             = "Medium"
-font-size              = 15
+font-style             = "Retina"
+font-size              = 14
 # font-feature           = calt
 # font-thicken           = true
 # font-thicken-strength  = 20

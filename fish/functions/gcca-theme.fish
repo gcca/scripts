@@ -13,7 +13,9 @@ set -g __gcca_theme_rows \
     "solarized-light"\t"iTerm2 Solarized Light"\t"solarized-light"\t"Solarized (light)"\t"solarized-light.yml"\t"solarized-light.gitconfig"\t"doom-solarized-light"\t"solarized-light" \
     "solarized-dark"\t"Solarized Dark Higher Contrast"\t"solarized-dark"\t"Solarized (dark)"\t"solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark-high-contrast"\t"solarized-dark" \
     "solarized-dark-patched"\t"Solarized Dark - Patched"\t"solarized-dark-patched"\t"Solarized (dark)"\t"solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark"\t"solarized-dark" \
-    "afterimage"\t"Afterimage"\t"afterimage"\t"Afterimage"\t"Afterimage.yaml"\t"afterimage.gitconfig"\t"doom-one-light"\t"winteriscoming-light" \
+    "afterimage"\t"Afterimage"\t"afterimage"\t"Afterimage"\t"Afterimage.yaml"\t"afterimage.gitconfig"\t"afterimage"\t"afterimage" \
+    "aubade"\t"Aubade"\t"aubade"\t"Aubade"\t"aubade.yml"\t"aubade.gitconfig"\t"aubade"\t"aubade" \
+    "outrun-electric"\t"outrun-electric"\t"outrun-electric"\t"Outrun Electric"\t"outrun-electric.yml"\t"outrun-electric.gitconfig"\t"doom-outrun-electric"\t"outrun-electric" \
     "hax0r-blue"\t"HaX0R_BLUE"\t"hax0r-blue"\t"Hax0R-Blue"\t"Hax0R-Blue.yaml"\t"hax0r-blue.gitconfig"\t"doom-winter-is-coming-dark-blue"\t"winteriscoming-blue" \
     "atlas-ragnarok"\t"atlas-ragnarok"\t"atlas-ragnarok"\t"Atlas Ragnarok"\t"atlas-ragnarok.yml"\t"atlas-ragnarok.gitconfig"\t"atlas-ragnarok"\t"atlas-ragnarok" \
     "black-metal"\t"black-metal"\t"black-metal"\t"Black Metal"\t"black-metal.yml"\t"black-metal.gitconfig"\t"base16-black-metal"\t"base16-black-metal"
@@ -196,6 +198,9 @@ function _gcca-theme-link-fish
     set -l theme_file (_gcca-theme-file fish-themes)"/$theme.theme"
     set -l own $__gcca_theme_repo/fish/themes/$theme.theme
     if test -f "$own"; and not test "$own" -ef "$theme_file"
+        if test -f "$theme_file"; and command cmp -s -- "$own" "$theme_file"
+            return 0
+        end
         if test -e "$theme_file"; or test -L "$theme_file"
             _gcca-theme-err "conflicting fish theme $theme_file"
             return 1
@@ -555,9 +560,12 @@ function _gcca-theme-choose
     _gcca-theme-check-fish $fields[2]; or return 1
     _gcca-theme-check-bat; or return 1
     if test -f "$__gcca_theme_repo/bat/themes/$fields[4].tmTheme"
-        if not contains -- "$fields[4]" (bat --list-themes)
-            bat cache --build; or return 1
-            contains -- "$fields[4]" (bat --list-themes); or begin
+        set -l fallback_notice "No syntaxes were found in '*', using the default set."
+        # Listing can build the cache too, with its progress sent to stderr.
+        if not contains -- "$fields[4]" (bat --list-themes 2>| string match -v "$fallback_notice" >&2)
+            bat cache --build | string match -v "$fallback_notice"
+            test $pipestatus[1] -eq 0; or return 1
+            contains -- "$fields[4]" (bat --list-themes 2>| string match -v "$fallback_notice" >&2); or begin
                 _gcca-theme-err "bat cannot find $fields[4] after rebuilding its cache"
                 return 1
             end

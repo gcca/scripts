@@ -4,7 +4,7 @@
 # Only one id is active. Add a new key here before using a theme that is not listed.
 # Names seen but never saved as a full theme line: Rapture, Shaman, Under The Sea.
 
-active = "solarized-light"
+active = "aubade"
 
 [themes]
 tokyonight-firefly = "light: TokyoNight Night,dark: Firefly Traditional"
@@ -19,6 +19,8 @@ rose-pine-dawn = "Rose Pine Dawn"
 flexoki-dark = "Flexoki Dark"
 lavandula-forest = "light: Lavandula, dark: Forest Blue"
 afterimage = "Afterimage"
+aubade = "Aubade"
+outrun-electric = "Outrun Electric"
 hax0r-blue = "HaX0R Blue"
 atlas-ragnarok = "Atlas Ragnarok"
 black-metal = "Black Metal"

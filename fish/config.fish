@@ -16,7 +16,7 @@ if status is-interactive
     end
 
     #: {{{ Theme
-    set -l theme 'iTerm2 Solarized Light'
+    set -l theme 'Aubade'
     if not set -q __gcca_fish_theme; or test "$__gcca_fish_theme" != "$theme"
         if fish_config theme choose $theme
             set -g __gcca_fish_theme $theme
@@ -64,7 +64,7 @@ if status is-interactive
 
     #: {{{ Bat
     if command -q bat
-        set -x BAT_THEME 'Solarized (light)'
+        set -x BAT_THEME 'Aubade'
         set -x BAT_STYLE 'numbers,changes,header'
         alias cat='bat'
     end

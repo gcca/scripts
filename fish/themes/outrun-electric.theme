@@ -1,0 +1,25 @@
+# name: Outrun Electric
+# preferred_background: 0c0a20
+fish_color_normal f2f3f7
+fish_color_command 1ea8fc
+fish_color_keyword ff2afc --bold
+fish_color_quote 7984d1
+fish_color_redirection 42c6ff
+fish_color_end ff2afc
+fish_color_error e61f44 --bold
+fish_color_param df85ff
+fish_color_option 42c6ff
+fish_color_comment 546a90
+fish_color_operator ff2afc
+fish_color_escape a875ff
+fish_color_autosuggestion 546a90
+fish_color_selection f2f3f7 --background=1f1147
+fish_color_search_match 0c0a20 --background=ffd400
+fish_color_cancel --reverse
+fish_color_cwd a7da1e
+fish_color_valid_path --underline
+fish_pager_color_progress 7984d1
+fish_pager_color_prefix 42c6ff --bold
+fish_pager_color_completion f2f3f7
+fish_pager_color_description 7984d1
+fish_pager_color_selected_background --background=1f1147

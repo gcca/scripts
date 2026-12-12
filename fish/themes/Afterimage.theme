@@ -1,0 +1,47 @@
+# name: "Afterimage"
+# preferred_background: fff7fb
+# Afterimage — based on Ghostty's bundled "Afterimage" theme (light)
+#   background #fff7fb  foreground #211522  cursor #6f356e  selection #ecdde6
+#   red #881f3b/#932746  green #175b36/#155735  yellow #695000/#624900
+#   blue #1a478e/#143b77  magenta #623080/#693889  cyan #005765/#004956
+#   black #332a33  br.black #504650  white #403640  br.white #4a404a
+#   derived: comment #8a7888  muted #a898a6  line #f6ecf2  faint #d9c9d4
+
+fish_color_normal 211522
+fish_color_command 1a478e
+fish_color_keyword 623080 --bold
+fish_color_quote 175b36
+fish_color_redirection 005765 --bold
+fish_color_end 6f356e
+fish_color_error 881f3b --bold
+fish_color_param 211522
+fish_color_option 004956
+fish_color_comment 8a7888 --italics
+fish_color_operator 6f356e
+fish_color_escape 004956 --bold
+fish_color_autosuggestion a898a6
+fish_color_valid_path --underline
+fish_color_selection 211522 --bold --background=ecdde6
+fish_color_search_match --background=ecdde6
+fish_color_match --background=d9c9d4
+fish_color_history_current --bold
+fish_color_cancel -r
+fish_color_cwd 175b36
+fish_color_cwd_root 881f3b
+fish_color_user 695000
+fish_color_host 1a478e
+fish_color_host_remote 623080
+fish_color_status 881f3b
+fish_pager_color_progress fff7fb --background=6f356e
+fish_pager_color_prefix 623080 --bold --underline
+fish_pager_color_completion 211522
+fish_pager_color_description 8a7888 --italics
+fish_pager_color_selected_background --background=ecdde6
+fish_pager_color_selected_prefix 623080 --bold --underline
+fish_pager_color_selected_completion 211522 --bold
+fish_pager_color_selected_description 403640 --italics
+fish_pager_color_background
+fish_pager_color_secondary_background
+fish_pager_color_secondary_completion
+fish_pager_color_secondary_description
+fish_pager_color_secondary_prefix
