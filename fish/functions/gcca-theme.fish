@@ -18,7 +18,7 @@ set -g __gcca_theme_rows \
     "outrun-electric"\t"outrun-electric"\t"outrun-electric"\t"Outrun Electric"\t"outrun-electric.yml"\t"outrun-electric.gitconfig"\t"doom-outrun-electric"\t"outrun-electric" \
     "hax0r-blue"\t"HaX0R_BLUE"\t"hax0r-blue"\t"Hax0R-Blue"\t"Hax0R-Blue.yaml"\t"hax0r-blue.gitconfig"\t"doom-winter-is-coming-dark-blue"\t"winteriscoming-blue" \
     "atlas-ragnarok"\t"atlas-ragnarok"\t"atlas-ragnarok"\t"Atlas Ragnarok"\t"atlas-ragnarok.yml"\t"atlas-ragnarok.gitconfig"\t"atlas-ragnarok"\t"atlas-ragnarok" \
-    "black-metal"\t"black-metal"\t"black-metal"\t"Black Metal"\t"black-metal.yml"\t"black-metal.gitconfig"\t"base16-black-metal"\t"base16-black-metal"
+    "black-metal"\t"black-metal"\t"black-metal"\t"Black Metal"\t"black-metal.yml"\t"black-metal.gitconfig"\t"doom-pine"\t"base16-black-metal"
 
 function _gcca-theme-ids
     for row in $__gcca_theme_rows
@@ -451,10 +451,6 @@ function _gcca-theme-load-emacs
     end
     if not emacsclient -e nil >/dev/null 2>&1
         return 0
-    end
-    # A running daemon may predate the base16-theme declaration in init.el.
-    if test "$symbol" = base16-black-metal
-        emacsclient -e "(unless (memq 'base16-black-metal (custom-available-themes)) (straight-use-package 'base16-theme) (require 'base16-theme))" >/dev/null; or return 1
     end
     if not emacsclient -e "(progn (mapc #'disable-theme custom-enabled-themes) (load-theme '$symbol t))" >/dev/null
         _gcca-theme-err "emacsclient load-theme failed after writing "(_gcca-theme-file emacs)

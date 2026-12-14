@@ -483,8 +483,6 @@ also applies to terminal frames created while the mode is enabled."
   :config
   (setq doom-themes-padded-modeline t))
 
-(use-package base16-theme :demand t)
-
 (setq custom-theme-directory
       (expand-file-name "themes/" (file-name-directory (file-truename load-file-name))))
 

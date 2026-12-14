@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = Aubade
+theme = Atlas Ragnarok
 
 scrollback-limit = 50000000
 
