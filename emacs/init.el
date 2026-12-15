@@ -1350,12 +1350,8 @@ default message is on disk even when the buffer looks unmodified."
 
 ;;; Diagnostics
 
-(defun gcca/sync-sideline-with-flymake ()
-  (sideline-mode (if flymake-mode 1 -1)))
-
 (use-package sideline
   :commands sideline-mode
-  :hook (flymake-mode . gcca/sync-sideline-with-flymake)
   :init
   (setq sideline-backends-right '(sideline-flymake)
         sideline-delay 0.2))
