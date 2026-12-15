@@ -225,6 +225,7 @@ relative to the project root (falling back to the absolute path)."
 
 ;;;; Display and history
 
+(setq-default truncate-lines t)
 (setq display-line-numbers-width 4
       display-line-numbers-type 'relative)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -857,7 +858,7 @@ triggers a bunx download or applies a formatter the project did not pick."
   "Return the ruff format command, or nil when ruff is unavailable.
 `--stdin-filename' lets ruff find the project's pyproject.toml/ruff.toml."
   (when-let* ((ruff (executable-find "ruff")))
-    (append (list ruff "format")
+    (append (list ruff "format" "--line-length" "79")
             (and buffer-file-name
                  (list "--stdin-filename" buffer-file-name))
             (list "-"))))
