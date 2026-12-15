@@ -706,7 +706,8 @@ but Go to Definition/Declaration for stdlib symbols returns nothing."
     ((haskell-mode haskell-ts-mode) :lsp ("haskell-language-server-wrapper"))
     (nim-mode :lsp ("nimlsp"))
     (cmake-ts-mode :lsp ("neocmakelsp" "cmake-language-server"))
-    (yaml-ts-mode :lsp ("yaml-language-server")))
+    (yaml-ts-mode :lsp ("yaml-language-server"))
+    (toml-ts-mode :format gcca/taplo-format-command))
   "Per-major-mode language server programs, formatter and compile command.
 Each entry is (MODES . PLIST); MODES is a mode or list of modes,
 matched with `derived-mode-p'.")
@@ -859,6 +860,17 @@ triggers a bunx download or applies a formatter the project did not pick."
     (append (list ruff "format")
             (and buffer-file-name
                  (list "--stdin-filename" buffer-file-name))
+            (list "-"))))
+
+;;;; TOML
+
+(defun gcca/taplo-format-command ()
+  "Return the taplo format command, or nil when taplo is unavailable.
+`--stdin-filepath' lets taplo find the project's taplo.toml/.taplo.toml."
+  (when-let* ((taplo (executable-find "taplo")))
+    (append (list taplo "format")
+            (and buffer-file-name
+                 (list "--stdin-filepath" buffer-file-name))
             (list "-"))))
 
 ;;;; Zig
