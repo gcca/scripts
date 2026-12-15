@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = Atlas Ragnarok
+theme = Black Metal
 
 scrollback-limit = 50000000
 
@@ -21,7 +21,7 @@ window-width             = 109
 window-height            = 30
 window-position-x        = 340
 window-position-y        = 90
-# window-inherit-font-size = false
+window-inherit-font-size = false
 # window-padding-x         = 8
 # window-padding-y         = 8
 # window-padding-balance   = true

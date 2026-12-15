@@ -16,7 +16,7 @@ if status is-interactive
     end
 
     #: {{{ Theme
-    set -l theme 'atlas-ragnarok'
+    set -l theme 'black-metal'
     if not set -q __gcca_fish_theme; or test "$__gcca_fish_theme" != "$theme"
         if fish_config theme choose $theme
             set -g __gcca_fish_theme $theme
@@ -64,7 +64,7 @@ if status is-interactive
 
     #: {{{ Bat
     if command -q bat
-        set -x BAT_THEME 'Atlas Ragnarok'
+        set -x BAT_THEME 'Black Metal'
         set -x BAT_STYLE 'numbers,changes,header'
         alias cat='bat'
     end
