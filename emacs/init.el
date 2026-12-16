@@ -506,6 +506,13 @@ also applies to terminal frames created while the mode is enabled."
   (treesit-auto-add-to-auto-mode-alist 'all)
   (global-treesit-auto-mode))
 
+;;; ElDoc
+
+;; Keep documentation available via M-x eldoc-doc-buffer without showing
+;; signatures and hover text in the echo area in any language.
+(with-eval-after-load 'eldoc
+  (remove-hook 'eldoc-display-functions #'eldoc-display-in-echo-area))
+
 ;;; LSP
 
 (defun gcca/eglot-workspace-configuration (_server)

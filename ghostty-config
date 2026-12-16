@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = iTerm2 Solarized Light
+theme = Solarized Dark Higher Contrast
 
 scrollback-limit = 50000000
 
@@ -38,8 +38,8 @@ font-family            = "Fira Code"
 font-style             = "Retina"
 font-size              = 14
 # font-feature           = calt
-# font-thicken           = true
-# font-thicken-strength  = 20
+font-thicken           = true
+font-thicken-strength  = 5
 # foreground              = #ffffff
 
 copy-on-select          = true
