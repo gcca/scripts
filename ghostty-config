@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = Solarized Dark Higher Contrast
+theme = iTerm2 Solarized Light
 
 scrollback-limit = 50000000
 

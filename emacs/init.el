@@ -1349,29 +1349,6 @@ default message is on disk even when the buffer looks unmodified."
   :demand t
   :init (which-key-mode))
 
-;;; Diagnostics
-
-(use-package sideline
-  :commands sideline-mode
-  :init
-  (setq sideline-backends-right '(sideline-flymake)
-        sideline-delay 0.2))
-
-(defun gcca/sideline-flymake-errors-only (diags)
-  "Keep only error and warning diagnostics from DIAGS.
-LSP servers also publish Information/Hint diagnostics (eglot-note), such as
-\"function is not accessed\" or symbol details; keep those out of sideline."
-  (seq-filter (lambda (diag)
-                (memq (sideline-flymake--get-level (flymake-diagnostic-type diag))
-                      '(error warning)))
-              diags))
-
-(use-package sideline-flymake
-  :after sideline
-  :config
-  (advice-add 'sideline-flymake--get-errors :filter-return
-              #'gcca/sideline-flymake-errors-only))
-
 ;;; Startup finalize
 
 ;; Restore GC settings raised in early-init.el once idle after startup, so the
