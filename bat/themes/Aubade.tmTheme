@@ -27,17 +27,17 @@
 				<key>lineHighlight</key>
 				<string>#f3edf5</string>
 				<key>selection</key>
-				<string>#ebe2ee</string>
+				<string>#4a3cc0</string>
 				<key>selectionForeground</key>
-				<string>#3a3340</string>
+				<string>#fbf6fb</string>
 				<key>findHighlight</key>
-				<string>#75500a</string>
+				<string>#8c610c</string>
 				<key>findHighlightForeground</key>
 				<string>#fbf6fb</string>
 				<key>gutter</key>
 				<string>#fbf6fb</string>
 				<key>gutterForeground</key>
-				<string>#7a6d83</string>
+				<string>#757078</string>
 				<key>guide</key>
 				<string>#d9cfe0</string>
 				<key>activeGuide</key>

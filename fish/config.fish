@@ -16,12 +16,15 @@ if status is-interactive
     end
 
     #: {{{ Theme
-    set -l theme 'Afterimage'
+    set -l theme 'default'
     if not set -q __gcca_fish_theme; or test "$__gcca_fish_theme" != "$theme"
         if fish_config theme choose $theme
             set -g __gcca_fish_theme $theme
         end
     end
+    set -g __gcca_theme_repo (dirname (dirname (readlink -f (status filename))))
+    source "$__gcca_theme_repo/fish/contrast.fish"
+    _gcca-contrast selenized-light
     #: }}} Theme
 
     if command -q starship
@@ -64,7 +67,7 @@ if status is-interactive
 
     #: {{{ Bat
     if command -q bat
-        set -x BAT_THEME 'Afterimage'
+        set -x BAT_THEME 'GCCA-selenized-light'
         set -x BAT_STYLE 'numbers,changes,header'
         alias cat='bat'
     end
@@ -75,7 +78,7 @@ if status is-interactive
         set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --follow --exclude .git --exclude node_modules --exclude dist --exclude .cache'
         set -gx FZF_CTRL_T_COMMAND $FZF_DEFAULT_COMMAND
 
-        set -gx FZF_DEFAULT_OPTS '--height 50% --reverse --border --margin=1,2'
+        set -gx FZF_DEFAULT_OPTS "--height 50% --reverse --border --margin=1,2 $__gcca_fzf"
         set -gx FZF_CTRL_T_OPTS '--preview "bat --color=always --line-range :20 {}" --preview-window right:50%'
         set -gx FZF_CTRL_R_OPTS '--preview "echo {}" --preview-window hidden'
         set -gx FZF_ALT_C_OPTS '--preview "eza --color=always --tree --level=2 {}"'

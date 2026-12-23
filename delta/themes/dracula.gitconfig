@@ -1,6 +1,31 @@
-# gcca-theme delta theme: dracula
-# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
 [delta]
-  features = side-by-side navigate decorations line-numbers mantis-shrimp-lite
+  features = side-by-side navigate decorations line-numbers
   dark = true
-  syntax-theme = Dracula
+  syntax-theme = GCCA Dracula
+  keep-plus-minus-markers = true
+  plus-style = "syntax #2c3f3d"
+  minus-style = "syntax #3e2f39"
+  plus-emph-style = "bold #282a36 #50fa7b"
+  minus-emph-style = "bold #282a36 #ff5858"
+  line-numbers-plus-style = "#50fa7b bold"
+  line-numbers-minus-style = "#ff5858 bold"
+  line-numbers-zero-style = "#a1a1a3"
+  line-numbers-left-style = "#a1a1a3"
+  line-numbers-right-style = "#a1a1a3"
+  file-style = "#bd93f9 bold"
+  file-decoration-style = "#a1a1a3 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#a1a1a3 box"
+  hunk-header-file-style = "#bd93f9"
+  hunk-header-line-number-style = "#bd93f9"
+  commit-style = "#ff79c6 bold"
+  commit-decoration-style = "#ff79c6 ol"
+
+[color "diff"]
+  old = "#ff5858"
+  new = "#50fa7b"
+  frag = "#bd93f9 bold"
+  meta = "#f8f8f2 bold"
+  func = "#f1fa8c"
+  oldMoved = "#ff5858 bold"
+  newMoved = "#50fa7b bold"

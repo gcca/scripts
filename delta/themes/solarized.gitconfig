@@ -1,6 +1,31 @@
-# gcca-theme delta theme: solarized
-# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
 [delta]
-  features = side-by-side navigate decorations line-numbers mantis-shrimp-lite
+  features = side-by-side navigate decorations line-numbers
   dark = true
-  syntax-theme = Solarized (dark)
+  syntax-theme = GCCA Solarized (dark)
+  keep-plus-minus-markers = true
+  plus-style = "syntax #0b2e2e"
+  minus-style = "syntax #16242c"
+  plus-emph-style = "bold #001e27 #6cbe6c"
+  minus-emph-style = "bold #001e27 #dd575d"
+  line-numbers-plus-style = "#6cbe6c bold"
+  line-numbers-minus-style = "#dd575d bold"
+  line-numbers-zero-style = "#69898c"
+  line-numbers-left-style = "#69898c"
+  line-numbers-right-style = "#69898c"
+  file-style = "#3e88ce bold"
+  file-decoration-style = "#69898c ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#69898c box"
+  hunk-header-file-style = "#3e88ce"
+  hunk-header-line-number-style = "#797ec9"
+  commit-style = "#d55794 bold"
+  commit-decoration-style = "#d55794 ol"
+
+[color "diff"]
+  old = "#dd575d"
+  new = "#6cbe6c"
+  frag = "#3e88ce bold"
+  meta = "#9cc2c3 bold"
+  func = "#aa7e12"
+  oldMoved = "#dd575d bold"
+  newMoved = "#6cbe6c bold"

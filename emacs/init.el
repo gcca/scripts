@@ -231,6 +231,49 @@ relative to the project root (falling back to the absolute path)."
 ;; long input (e.g. M-! commands) off the right edge; wrap them too.
 (add-hook 'minibuffer-setup-hook
           (lambda () (setq-local truncate-lines nil)))
+
+;; Code never wraps, but message buffers (diagnostics, compilation, warnings,
+;; help, command output) do, so long messages are fully readable.
+(defun gcca/wrap-lines ()
+  "Wrap long lines at word boundaries in the current buffer."
+  (setq-local truncate-lines nil
+              truncate-partial-width-windows nil
+              word-wrap t))
+
+(dolist (hook '(flymake-diagnostics-buffer-mode-hook
+                flymake-project-diagnostics-mode-hook
+                compilation-mode-hook
+                ;; `compile' uses comint here; see `gcca/compile-in-project'.
+                compilation-shell-minor-mode-hook
+                shell-mode-hook         ; also *Async Shell Command*
+                messages-buffer-mode-hook
+                help-mode-hook))
+  (add-hook hook #'gcca/wrap-lines))
+
+;; *Warnings* uses plain `special-mode'.  Skip derived modes: Magit and
+;; package lists inherit this hook and should stay unwrapped.
+(add-hook 'special-mode-hook
+          (lambda ()
+            (when (eq major-mode 'special-mode)
+              (gcca/wrap-lines))))
+
+;; *Messages* exists before this file loads, so its hook has already run.
+(with-current-buffer (messages-buffer)
+  (gcca/wrap-lines))
+
+;; *Shell Command Output* has no major mode of its own to hook into.
+(defun gcca/wrap-shell-command-output (&rest _)
+  "Wrap long lines in the synchronous shell command output buffer."
+  (when-let* ((buffer (get-buffer shell-command-buffer-name)))
+    (with-current-buffer buffer
+      (gcca/wrap-lines))))
+(advice-add 'shell-command :after #'gcca/wrap-shell-command-output)
+
+;; Jumping between diagnostics echoes only the first line by default; show
+;; the whole message.
+(with-eval-after-load 'flymake
+  (setf (alist-get :help-echo flymake-diagnostic-format-alist)
+        '(origin code message)))
 (setq display-line-numbers-width 4
       display-line-numbers-type 'relative)
 (add-hook 'prog-mode-hook #'display-line-numbers-mode)
@@ -494,6 +537,94 @@ also applies to terminal frames created while the mode is enabled."
 
 (setq custom-theme-directory
       (expand-file-name "themes/" (file-name-directory (file-truename load-file-name))))
+
+;; Apply only to terminal frames, including frames created after startup.
+(defconst gcca/theme-palettes
+  (with-temp-buffer
+    (insert-file-contents (expand-file-name "../../theme-colors.txt" custom-theme-directory))
+    (mapcar (lambda (line)
+              (let ((fields (split-string line)))
+                (cons (intern (nth 1 fields))
+                      (mapcar (lambda (rgb) (concat "#" rgb)) (nthcdr 3 fields)))))
+            (cdr (split-string (buffer-string) "\n" t)))))
+
+(defun gcca/define-palette-faces (theme)
+  "Define a local theme using its shared Ghostty palette."
+  (pcase-let ((`(,bg ,fg ,muted ,selection ,current ,other ,number ,added ,removed)
+               (alist-get theme gcca/theme-palettes)))
+    (dolist (entry
+             `(((default) :foreground ,fg :background ,bg)
+               ((cursor) :background ,selection)
+               ((region highlight) :foreground ,bg :background ,selection)
+               ((isearch show-paren-match) :foreground ,bg :background ,current :weight bold)
+               ((lazy-highlight) :foreground ,bg :background ,other)
+               ((mode-line) :foreground ,bg :background ,fg)
+               ((line-number-current-line warning) :foreground ,current :weight bold)
+               ((mode-line-inactive fringe line-number font-lock-comment-face
+                 font-lock-doc-face) :foreground ,muted :background ,bg)
+               ((font-lock-keyword-face font-lock-preprocessor-face)
+                :foreground ,other :weight bold)
+               ((font-lock-type-face font-lock-builtin-face) :foreground ,other)
+               ((minibuffer-prompt link font-lock-function-name-face
+                 font-lock-function-call-face) :foreground ,selection)
+               ((font-lock-constant-face font-lock-number-face) :foreground ,number)
+               ((font-lock-string-face success diff-added) :foreground ,added)
+               ((error font-lock-warning-face diff-removed) :foreground ,removed)))
+      (dolist (face (car entry))
+        (custom-theme-set-faces theme `(,face ((t ,(cdr entry)))))))))
+
+(defun gcca/terminal-contrast (&rest _)
+  (let ((colors (alist-get (car custom-enabled-themes) gcca/theme-palettes)))
+    (pcase-let ((`(,bg ,fg ,muted ,selection ,current ,other ,number ,added ,removed . ,extra)
+                 (or colors (make-list 9 nil))))
+      ;; Several light Doom themes use pale syntax accents on cream backgrounds.
+      (dolist (pair `((font-lock-string-face . ,added)
+                      (font-lock-function-name-face . ,selection)
+                      (font-lock-function-call-face . ,selection)
+                      (font-lock-keyword-face . ,other)
+                      (font-lock-type-face . ,other)
+                      (font-lock-builtin-face . ,number)))
+        (face-spec-set (car pair)
+                       (and (memq (car custom-enabled-themes)
+                                  '(doom-ayu-light doom-nord-light doom-gruvbox-light))
+                            `((((type tty) (class color)) :foreground ,(cdr pair))))
+                       'face-override-spec))
+      (dolist (entry
+               `(((region vertico-current corfu-current)
+                  :foreground ,bg :background ,selection :extend t)
+                 ((isearch query-replace show-paren-match consult-preview-match)
+                  :foreground ,bg :background ,current :weight bold)
+                 ((lazy-highlight match consult-highlight-match)
+                  :foreground ,bg :background ,other)
+                 ((isearch-fail) :foreground ,bg :background ,(or (car extra) removed) :weight bold)
+                 ((line-number font-lock-comment-face font-lock-comment-delimiter-face)
+                  :foreground ,muted :background ,bg)
+                 ((line-number-current-line) :foreground ,current :background ,bg :weight bold)
+                 ((font-lock-number-face font-lock-constant-face) :foreground ,number)
+                 ((orderless-match-face-0 orderless-match-face-1 orderless-match-face-2
+                   orderless-match-face-3 completions-common-part)
+                  ;; Vertico and Corfu append the selected face after match faces.
+                  :inherit unspecified :foreground unspecified :background unspecified
+                  :weight bold :underline t)
+                 ((diff-added magit-diff-added magit-diff-added-highlight)
+                  :foreground ,added :background ,bg)
+                 ((diff-removed magit-diff-removed magit-diff-removed-highlight)
+                  :foreground ,removed :background ,bg)
+                 ((magit-diff-context) :foreground ,fg :background ,bg)))
+        (dolist (face (car entry))
+          (when (facep face)
+            ;; Afterimage supplies its own tinted diff and Magit faces.
+            (face-spec-set face
+                           (and colors
+                                (not (and (eq (car custom-enabled-themes) 'afterimage)
+                                          (memq (caar entry) '(diff-added diff-removed magit-diff-context))))
+                                `((((type tty) (class color)) ,@(cdr entry))))
+                           'face-override-spec)))))))
+
+(add-hook 'enable-theme-functions #'gcca/terminal-contrast)
+(add-hook 'disable-theme-functions #'gcca/terminal-contrast)
+(dolist (feature '(vertico corfu orderless consult magit-diff diff-mode isearch))
+  (eval-after-load feature '(gcca/terminal-contrast)))
 
 ;;;; Tree-sitter
 
@@ -784,6 +915,10 @@ matched with `derived-mode-p'.")
                (message "C3 formatting skipped: Eglot is not connected")
                nil))
             ((derived-mode-p 'prolog-mode) (gcca/prolog-format-buffer))
+            ((and (derived-mode-p 'web-mode)
+                  (equal web-mode-engine "ctemplate"))
+             (indent-region (point-min) (point-max))
+             t)
             ((derived-mode-p 'neocaml-base-mode)
              (if (executable-find "ocamlformat")
                  (progn (neocaml-format-buffer) t)
@@ -1170,6 +1305,7 @@ file-visiting buffer, `--assume-filename' enables project config discovery."
 
 (use-package web-mode
   :mode (("\\.html?\\'" . web-mode)
+         ("\\.mustache\\'" . web-mode)
          ("\\.csp\\'" . web-mode))
   :config
   (add-to-list 'web-mode-engines-alist '("erb" . "\\.csp\\'")))
@@ -1262,7 +1398,35 @@ file-visiting buffer, `--assume-filename' enables project config discovery."
 
 (use-package vertico
   :demand t
-  :init (vertico-mode))
+  :init (vertico-mode)
+  :config
+  ;; Vertico truncates every candidate to one line.  Wrap diagnostics
+  ;; (`consult-flymake') so the whole message is readable; other pickers
+  ;; keep one line per candidate.
+  (defun gcca/vertico-wrap-p ()
+    "Return non-nil when the current candidates should wrap."
+    (eq (vertico--metadata-get 'category) 'consult-flymake-error))
+
+  (cl-defmethod vertico--resize-window :after (_height)
+    "Wrap diagnostics and grow the minibuffer to fit them."
+    (when (gcca/vertico-wrap-p)
+      (setq-local truncate-lines nil
+                  word-wrap t)
+      (let ((win (active-minibuffer-window)))
+        (unless (frame-root-window-p win)
+          (let ((delta (min (- (cdr (window-text-pixel-size win))
+                               (window-pixel-height win))
+                            (window-max-delta win nil nil nil nil nil t))))
+            (when (> delta 0)
+              (window-resize win delta nil nil 'pixelwise)))))))
+
+  (defun gcca/vertico-keep-multiline (args)
+    "Lift the width limit in ARGS for multi-line diagnostics."
+    (if (gcca/vertico-wrap-p)
+        (list (car args) most-positive-fixnum)
+      args))
+  (advice-add 'vertico--truncate-multiline :filter-args
+              #'gcca/vertico-keep-multiline))
 
 ;;;; Orderless
 

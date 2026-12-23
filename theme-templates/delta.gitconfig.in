@@ -1,0 +1,31 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  $mode = true
+  syntax-theme = $name
+  keep-plus-minus-markers = true
+  plus-style = "syntax #$plus_bg"
+  minus-style = "syntax #$minus_bg"
+  plus-emph-style = "bold #$bg #$added"
+  minus-emph-style = "bold #$bg #$removed"
+  line-numbers-plus-style = "#$added bold"
+  line-numbers-minus-style = "#$removed bold"
+  line-numbers-zero-style = "#$muted"
+  line-numbers-left-style = "#$muted"
+  line-numbers-right-style = "#$muted"
+  file-style = "#$selection bold"
+  file-decoration-style = "#$muted ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#$muted box"
+  hunk-header-file-style = "#$selection"
+  hunk-header-line-number-style = "#$number"
+  commit-style = "#$other bold"
+  commit-decoration-style = "#$other ol"
+
+[color "diff"]
+  old = "#$removed"
+  new = "#$added"
+  frag = "#$selection bold"
+  meta = "#$fg bold"
+  func = "#$current"
+  oldMoved = "#$removed bold"
+  newMoved = "#$added bold"

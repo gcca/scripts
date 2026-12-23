@@ -1,0 +1,102 @@
+colourful: true
+
+filekinds:
+  normal: { foreground: "#$fg" }
+  directory: { foreground: "#$selection", is_bold: true }
+  symlink: { foreground: "#$other" }
+  pipe: { foreground: "#$number" }
+  block_device: { foreground: "#$number", is_bold: true }
+  char_device: { foreground: "#$number" }
+  socket: { foreground: "#$other" }
+  special: { foreground: "#$number" }
+  executable: { foreground: "#$added", is_bold: true }
+  mount_point: { foreground: "#$selection", is_underline: true }
+
+perms:
+  user_read: { foreground: "#$number" }
+  user_write: { foreground: "#$removed" }
+  user_execute_file: { foreground: "#$added", is_bold: true }
+  user_execute_other: { foreground: "#$added" }
+  group_read: { foreground: "#$number" }
+  group_write: { foreground: "#$removed" }
+  group_execute: { foreground: "#$added" }
+  other_read: { foreground: "#$muted" }
+  other_write: { foreground: "#$removed", is_bold: true }
+  other_execute: { foreground: "#$added" }
+  special_user_file: { foreground: "#$other", is_bold: true }
+  special_other: { foreground: "#$other" }
+  attribute: { foreground: "#$muted" }
+
+size:
+  major: { foreground: "#$other" }
+  minor: { foreground: "#$other" }
+  number_byte: { foreground: "#$muted" }
+  number_kilo: { foreground: "#$other" }
+  number_mega: { foreground: "#$selection" }
+  number_giga: { foreground: "#$other", is_bold: true }
+  number_huge: { foreground: "#$removed", is_bold: true }
+  unit_byte: { foreground: "#$muted" }
+  unit_kilo: { foreground: "#$other" }
+  unit_mega: { foreground: "#$selection" }
+  unit_giga: { foreground: "#$other" }
+  unit_huge: { foreground: "#$removed" }
+
+users:
+  user_you: { foreground: "#$number", is_bold: true }
+  user_root: { foreground: "#$removed", is_bold: true }
+  user_other: { foreground: "#$other" }
+  group_yours: { foreground: "#$number" }
+  group_root: { foreground: "#$removed" }
+  group_other: { foreground: "#$muted" }
+
+links:
+  normal: { foreground: "#$other" }
+  multi_link_file: { foreground: "#$other", is_bold: true }
+
+git:
+  new: { foreground: "#$added", is_bold: true }
+  modified: { foreground: "#$number" }
+  deleted: { foreground: "#$removed", is_bold: true }
+  renamed: { foreground: "#$selection" }
+  typechange: { foreground: "#$other" }
+  ignored: { foreground: "#$muted" }
+  conflicted: { foreground: "#$error", is_bold: true, is_underline: true }
+
+git_repo:
+  branch_main: { foreground: "#$added" }
+  branch_other: { foreground: "#$other" }
+  git_clean: { foreground: "#$added" }
+  git_dirty: { foreground: "#$removed" }
+
+security_context:
+  colon: { foreground: "#$muted" }
+  user: { foreground: "#$selection" }
+  role: { foreground: "#$other" }
+  typ: { foreground: "#$muted" }
+  range: { foreground: "#$other" }
+
+file_type:
+  image: { foreground: "#$other" }
+  video: { foreground: "#$other" }
+  music: { foreground: "#$other" }
+  lossless: { foreground: "#$other" }
+  crypto: { foreground: "#$removed", is_bold: true }
+  document: { foreground: "#$fg" }
+  compressed: { foreground: "#$removed", is_italic: true }
+  temp: { foreground: "#$muted" }
+  compiled: { foreground: "#$muted" }
+  build: { foreground: "#$number", is_underline: true }
+  source: { foreground: "#$selection" }
+
+punctuation: { foreground: "#$muted" }
+date: { foreground: "#$selection" }
+inode: { foreground: "#$muted" }
+blocks: { foreground: "#$muted" }
+header: { foreground: "#$other", is_underline: true }
+octal: { foreground: "#$number" }
+flags: { foreground: "#$other" }
+
+symlink_path: { foreground: "#$other" }
+control_char: { foreground: "#$error" }
+broken_symlink: { foreground: "#$bg", background: "#$error" }
+broken_path_overlay: { foreground: "#$error", is_underline: true }

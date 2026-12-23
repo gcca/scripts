@@ -1,8 +1,31 @@
 [delta]
   features = side-by-side navigate decorations line-numbers
   light = true
-  syntax-theme = Solarized (light)
-  plus-style = "syntax #e6efcf"
-  minus-style = "syntax #f8e1d8"
-  plus-emph-style = "syntax bold #ccdca8"
-  minus-emph-style = "syntax bold #efc4b8"
+  syntax-theme = GCCA Solarized (light)
+  keep-plus-minus-markers = true
+  plus-style = "syntax #eee9cc"
+  minus-style = "syntax #f9e2d1"
+  plus-emph-style = "bold #fdf6e3 #687700"
+  minus-emph-style = "bold #fdf6e3 #d3302d"
+  line-numbers-plus-style = "#687700 bold"
+  line-numbers-minus-style = "#d3302d bold"
+  line-numbers-zero-style = "#6c716f"
+  line-numbers-left-style = "#6c716f"
+  line-numbers-right-style = "#6c716f"
+  file-style = "#2075b0 bold"
+  file-decoration-style = "#6c716f ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#6c716f box"
+  hunk-header-file-style = "#2075b0"
+  hunk-header-line-number-style = "#6368b4"
+  commit-style = "#c8337c bold"
+  commit-decoration-style = "#c8337c ol"
+
+[color "diff"]
+  old = "#d3302d"
+  new = "#687700"
+  frag = "#2075b0 bold"
+  meta = "#5e727a bold"
+  func = "#8d6b00"
+  oldMoved = "#d3302d bold"
+  newMoved = "#687700 bold"

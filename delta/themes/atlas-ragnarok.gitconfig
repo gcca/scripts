@@ -2,10 +2,30 @@
   features = side-by-side navigate decorations line-numbers
   dark = true
   syntax-theme = Atlas Ragnarok
-  plus-style = "syntax #142822"
-  minus-style = "syntax #300d12"
-  plus-emph-style = "syntax bold #27433e"
-  minus-emph-style = "syntax bold #503135"
-  line-numbers-plus-style = "#99ffe4"
-  line-numbers-minus-style = "#ff8080"
-  file-style = "#60a5fa" bold
+  keep-plus-minus-markers = true
+  plus-style = "syntax #0f1a17"
+  minus-style = "syntax #1a0d0d"
+  plus-emph-style = "bold #000000 #99ffe4"
+  minus-emph-style = "bold #000000 #ff8080"
+  line-numbers-plus-style = "#99ffe4 bold"
+  line-numbers-minus-style = "#ff8080 bold"
+  line-numbers-zero-style = "#949494"
+  line-numbers-left-style = "#949494"
+  line-numbers-right-style = "#949494"
+  file-style = "#a0a0a0 bold"
+  file-decoration-style = "#949494 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#949494 box"
+  hunk-header-file-style = "#a0a0a0"
+  hunk-header-line-number-style = "#508cff"
+  commit-style = "#3b82f6 bold"
+  commit-decoration-style = "#3b82f6 ol"
+
+[color "diff"]
+  old = "#ff8080"
+  new = "#99ffe4"
+  frag = "#a0a0a0 bold"
+  meta = "#ffffff bold"
+  func = "#93c5fd"
+  oldMoved = "#ff8080 bold"
+  newMoved = "#99ffe4 bold"

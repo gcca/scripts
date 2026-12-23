@@ -9,12 +9,14 @@
 		<dict>
 			<key>settings</key>
 			<dict>
+				<key>gutterForeground</key>
+				<string>#91919d</string>
 				<key>background</key>
 				<string>#0c0a20</string>
 				<key>foreground</key>
 				<string>#f2f3f7</string>
 				<key>selection</key>
-				<string>#1f1147</string>
+				<string>#1ea8fc</string>
 				<key>lineHighlight</key>
 				<string>#110d26</string>
 				<key>caret</key>
@@ -27,7 +29,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#546a90</string>
+				<string>#566b91</string>
 				<key>fontStyle</key>
 				<string>italic</string>
 			</dict>

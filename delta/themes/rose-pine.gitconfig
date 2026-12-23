@@ -1,6 +1,31 @@
-# gcca-theme delta theme: rose-pine
-# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
 [delta]
-  features = side-by-side navigate decorations line-numbers mantis-shrimp-lite
+  features = side-by-side navigate decorations line-numbers
   dark = true
-  syntax-theme = TwoDark
+  syntax-theme = Rose Pine
+  keep-plus-minus-markers = true
+  plus-style = "syntax #262936"
+  minus-style = "syntax #2e202f"
+  plus-emph-style = "bold #191724 #9ccfd8"
+  minus-emph-style = "bold #191724 #eb6f92"
+  line-numbers-plus-style = "#9ccfd8 bold"
+  line-numbers-minus-style = "#eb6f92 bold"
+  line-numbers-zero-style = "#908caa"
+  line-numbers-left-style = "#908caa"
+  line-numbers-right-style = "#908caa"
+  file-style = "#9ccfd8 bold"
+  file-decoration-style = "#908caa ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#908caa box"
+  hunk-header-file-style = "#9ccfd8"
+  hunk-header-line-number-style = "#f6c177"
+  commit-style = "#c4a7e7 bold"
+  commit-decoration-style = "#c4a7e7 ol"
+
+[color "diff"]
+  old = "#eb6f92"
+  new = "#9ccfd8"
+  frag = "#9ccfd8 bold"
+  meta = "#e0def4 bold"
+  func = "#f6c177"
+  oldMoved = "#eb6f92 bold"
+  newMoved = "#9ccfd8 bold"

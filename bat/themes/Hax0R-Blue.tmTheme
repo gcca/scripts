@@ -45,17 +45,17 @@
 				<key>lineHighlight</key>
 				<string>#0b1d38</string>
 				<key>selection</key>
-				<string>#1d5f8a</string>
+				<string>#6fd0ff</string>
 				<key>selectionForeground</key>
-				<string>#fefefe</string>
+				<string>#010515</string>
 				<key>findHighlight</key>
-				<string>#c1e4ff</string>
+				<string>#fefefe</string>
 				<key>findHighlightForeground</key>
 				<string>#010515</string>
 				<key>gutter</key>
 				<string>#010515</string>
 				<key>gutterForeground</key>
-				<string>#484157</string>
+				<string>#2a7faa</string>
 				<key>guide</key>
 				<string>#484157</string>
 				<key>activeGuide</key>
@@ -518,7 +518,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#484157</string>
+				<string>#6b6577</string>
 			</dict>
 		</dict>
 		<dict>

@@ -47,19 +47,72 @@ vim.api.nvim_create_user_command('DarkMode', function()
     vim.api.nvim_set_hl(0, 'NeotreeEndOfBuffer', { bg = 'black', fg = 'black' })
 end, {})
 
+local palettes = require("gcca").palettes
+
 local function clear_backgrounds()
-    for name, hl in pairs(vim.api.nvim_get_hl(0, {})) do
-        if not hl.link and (hl.bg or hl.ctermbg) then
-            vim.cmd(("hi %s guibg=NONE ctermbg=NONE"):format(name))
-        end
+    -- UI overlays, selections and diff hunks must keep their own backgrounds.
+    for _, name in ipairs({ "Normal", "NormalNC", "SignColumn", "FoldColumn", "EndOfBuffer", "LineNr" }) do
+        local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+        hl.bg, hl.ctermbg = nil, nil
+        vim.api.nvim_set_hl(0, name, hl)
     end
 end
 
+local function apply_contrast(event)
+    clear_backgrounds()
+    local colors = palettes[event and event.match or ""] or palettes[vim.g.colors_name]
+    if not colors then return end
+    local bg, fg, muted, selection, current, other, number, added, removed = unpack(colors)
+    local function paint(names, style)
+        for name in names:gmatch("%S+") do vim.api.nvim_set_hl(0, name, style) end
+    end
+    if event.match == "solarized-light" then paint("Normal", { fg = fg }) end
+    if event.match == "catppuccin-latte" or event.match == "tokyonight-day"
+        or event.match == "gruvbox-light" then
+        paint("String @string", { fg = added })
+        paint("Type @type Keyword @keyword", { fg = other })
+        paint("Function @function @function.call", { fg = selection })
+        paint("Constant Boolean @constant", { fg = number })
+    elseif event.match == "rose-pine-moon" then
+        paint("Keyword @keyword", { fg = other })
+    end
+    paint("LineNr LineNrAbove LineNrBelow Comment StatusLineNC", { fg = muted })
+    paint("CursorLineNr", { fg = current, bold = true })
+    paint("StatusLine", { fg = fg, bold = true })
+    paint("Number Float @number @number.float", { fg = number })
+    paint("Visual VisualNOS PmenuSel SnacksPickerListCursorLine", { fg = bg, bg = selection })
+    paint("Search SnacksPickerMatch", { fg = bg, bg = other })
+    paint("CurSearch IncSearch MatchParen", { fg = bg, bg = current, bold = true })
+    paint("Added GitSignsAdd", { fg = added })
+    paint("Removed GitSignsDelete", { fg = removed })
+    -- Retain theme hunk backgrounds, including reverse-video styles.
+    for name, accent in pairs({ DiffAdd = added, DiffDelete = removed, DiffChange = other }) do
+        local hl = vim.api.nvim_get_hl(0, { name = name, link = false })
+        if not hl.bg and not hl.reverse then
+            paint(name, { fg = accent, underline = true })
+        end
+    end
+    paint("DiffText", { fg = bg, bg = current, bold = true })
+end
+
+vim.api.nvim_create_autocmd("ColorSchemePre", {
+    callback = function(event)
+        if event.match == "rose-pine-dawn" then
+            local _, fg, muted, pine, gold, iris, _, foam, love = unpack(palettes[event.match])
+            require("rose-pine").setup({ palette = { dawn = {
+                text = fg, muted = muted, subtle = muted, pine = pine, gold = gold,
+                iris = iris, foam = foam, leaf = foam, love = love, rose = "#964c4a",
+            } } })
+        elseif event.match == "gruvbox" then
+            vim.o.background = "dark"
+        end
+    end,
+})
+vim.api.nvim_create_autocmd("ColorScheme", { callback = apply_contrast })
 vim.api.nvim_create_user_command('TransparentMode', clear_backgrounds, {})
 
 vim.api.nvim_create_user_command('ShowCursorLine', function()
     vim.cmd [[
-        hi! link CursorLineNr CursorLine
         hi! link CursorLineSign CursorLine
         set cursorline
     ]]
@@ -490,23 +543,15 @@ for _, k in ipairs({
 end
 --: }}} Snacks
 
-vim.cmd.colorscheme("afterimage")
+vim.cmd.colorscheme("gcca-selenized-light")
 
 --: {{{ Status Sign Fold Nr
 
 vim.o.foldcolumn = 'auto'
 vim.o.signcolumn = 'yes'
-local function statusline_hl() vim.api.nvim_set_hl(0, 'StatusLine', { fg = '#555668' }) end
-vim.api.nvim_create_autocmd("ColorScheme", { callback = statusline_hl })
-statusline_hl()
-
-local transparent_events = vim.api.nvim_create_augroup("TransparentMode", { clear = true })
-vim.api.nvim_create_autocmd("ColorScheme", { group = transparent_events, callback = clear_backgrounds })
 vim.api.nvim_create_autocmd("WinNew", {
-    group = transparent_events,
     callback = function() vim.schedule(clear_backgrounds) end,
 })
-clear_backgrounds()
 
 vim.o.number = false
 

@@ -1,6 +1,31 @@
-# gcca-theme delta theme: catppuccin
-# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
 [delta]
-  features = side-by-side navigate decorations line-numbers gruvmax-fang
+  features = side-by-side navigate decorations line-numbers
   dark = true
   syntax-theme = Catppuccin Mocha
+  keep-plus-minus-markers = true
+  plus-style = "syntax #2c323a"
+  minus-style = "syntax #33293a"
+  plus-emph-style = "bold #1e1e2e #a6e3a1"
+  minus-emph-style = "bold #1e1e2e #f38ba8"
+  line-numbers-plus-style = "#a6e3a1 bold"
+  line-numbers-minus-style = "#f38ba8 bold"
+  line-numbers-zero-style = "#8489a1"
+  line-numbers-left-style = "#8489a1"
+  line-numbers-right-style = "#8489a1"
+  file-style = "#89b4fa bold"
+  file-decoration-style = "#8489a1 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#8489a1 box"
+  hunk-header-file-style = "#89b4fa"
+  hunk-header-line-number-style = "#fab387"
+  commit-style = "#f5c2e7 bold"
+  commit-decoration-style = "#f5c2e7 ol"
+
+[color "diff"]
+  old = "#f38ba8"
+  new = "#a6e3a1"
+  frag = "#89b4fa bold"
+  meta = "#cdd6f4 bold"
+  func = "#f9e2af"
+  oldMoved = "#f38ba8 bold"
+  newMoved = "#a6e3a1 bold"

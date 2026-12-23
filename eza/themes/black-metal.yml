@@ -65,7 +65,7 @@ git:
 git_repo:
   branch_main: { foreground: "#888888" }
   branch_other: { foreground: "#dd9999" }
-  git_clean: { foreground: "#404040" }
+  git_clean: { foreground: "#646464" }
   git_dirty: { foreground: "#aaaaaa" }
 
 security_context:
@@ -88,7 +88,7 @@ file_type:
   build: { foreground: "#c1c1c1", is_underline: true }
   source: { foreground: "#aaaaaa" }
 
-punctuation: { foreground: "#404040" }
+punctuation: { foreground: "#646464" }
 date: { foreground: "#888888" }
 inode: { foreground: "#888888" }
 blocks: { foreground: "#888888" }
@@ -98,5 +98,5 @@ flags: { foreground: "#888888" }
 
 symlink_path: { foreground: "#dd9999" }
 control_char: { foreground: "#dd9999" }
-broken_symlink: { foreground: "#a06666", background: "#888888" }
+broken_symlink: { foreground: "#000000", background: "#888888" }
 broken_path_overlay: { foreground: "#a06666", is_underline: true }

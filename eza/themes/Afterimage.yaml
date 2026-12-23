@@ -3,7 +3,7 @@
 #   red #881f3b/#932746  green #175b36/#155735  yellow #695000/#624900
 #   blue #1a478e/#143b77  magenta #623080/#693889  cyan #005765/#004956
 #   black #332a33  br.black #504650  white #403640  br.white #4a404a
-#   derived: comment #8a7888  muted #a898a6  line #f6ecf2  faint #d9c9d4
+#   derived: comment #796f78  muted #796f78  line #f6ecf2  faint #d9c9d4
 
 colourful: true
 
@@ -27,22 +27,22 @@ perms:
   group_read: { foreground: "#624900" }
   group_write: { foreground: "#932746" }
   group_execute: { foreground: "#155735" }
-  other_read: { foreground: "#8a7888" }
+  other_read: { foreground: "#796f78" }
   other_write: { foreground: "#881f3b", is_bold: true }
   other_execute: { foreground: "#155735" }
   special_user_file: { foreground: "#623080", is_bold: true }
   special_other: { foreground: "#693889" }
-  attribute: { foreground: "#a898a6" }
+  attribute: { foreground: "#796f78" }
 
 size:
   major: { foreground: "#005765" }
   minor: { foreground: "#004956" }
-  number_byte: { foreground: "#8a7888" }
+  number_byte: { foreground: "#796f78" }
   number_kilo: { foreground: "#005765" }
   number_mega: { foreground: "#1a478e" }
   number_giga: { foreground: "#623080", is_bold: true }
   number_huge: { foreground: "#881f3b", is_bold: true }
-  unit_byte: { foreground: "#a898a6" }
+  unit_byte: { foreground: "#796f78" }
   unit_kilo: { foreground: "#005765" }
   unit_mega: { foreground: "#1a478e" }
   unit_giga: { foreground: "#623080" }
@@ -54,7 +54,7 @@ users:
   user_other: { foreground: "#693889" }
   group_yours: { foreground: "#624900" }
   group_root: { foreground: "#932746" }
-  group_other: { foreground: "#8a7888" }
+  group_other: { foreground: "#796f78" }
 
 links:
   normal: { foreground: "#005765" }
@@ -66,7 +66,7 @@ git:
   deleted: { foreground: "#881f3b", is_bold: true }
   renamed: { foreground: "#1a478e" }
   typechange: { foreground: "#623080" }
-  ignored: { foreground: "#a898a6" }
+  ignored: { foreground: "#796f78" }
   conflicted: { foreground: "#932746", is_bold: true, is_underline: true }
 
 git_repo:
@@ -76,10 +76,10 @@ git_repo:
   git_dirty: { foreground: "#881f3b" }
 
 security_context:
-  colon: { foreground: "#a898a6" }
+  colon: { foreground: "#796f78" }
   user: { foreground: "#1a478e" }
   role: { foreground: "#623080" }
-  typ: { foreground: "#8a7888" }
+  typ: { foreground: "#796f78" }
   range: { foreground: "#005765" }
 
 file_type:
@@ -90,15 +90,15 @@ file_type:
   crypto: { foreground: "#881f3b", is_bold: true }
   document: { foreground: "#403640" }
   compressed: { foreground: "#932746", is_italic: true }
-  temp: { foreground: "#a898a6" }
-  compiled: { foreground: "#8a7888" }
+  temp: { foreground: "#796f78" }
+  compiled: { foreground: "#796f78" }
   build: { foreground: "#695000", is_underline: true }
   source: { foreground: "#143b77" }
 
-punctuation: { foreground: "#a898a6" }
+punctuation: { foreground: "#796f78" }
 date: { foreground: "#143b77" }
-inode: { foreground: "#8a7888" }
-blocks: { foreground: "#8a7888" }
+inode: { foreground: "#796f78" }
+blocks: { foreground: "#796f78" }
 header: { foreground: "#6f356e", is_underline: true }
 octal: { foreground: "#695000" }
 flags: { foreground: "#693889" }

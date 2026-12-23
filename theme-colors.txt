@@ -1,0 +1,52 @@
+# preset emacs nvim background text muted selection current other number added removed [error]
+tokyonight doom-tokyo-night tokyonight-night 1a1b26 c0caf5 7d83a0 7aa2f7 e0af68 bb9af7 ff9e64 9ece6a f7768e
+catppuccin doom-catppuccin-mocha catppuccin-mocha 1e1e2e cdd6f4 8489a1 89b4fa f9e2af f5c2e7 fab387 a6e3a1 f38ba8
+gruvbox doom-gruvbox gruvbox 282828 ebdbb2 999078 63999b d79921 be7d9b d3869b 98971a de716c
+rose-pine rose-pine rose-pine-main 191724 e0def4 908caa 9ccfd8 f6c177 c4a7e7 f6c177 9ccfd8 eb6f92
+rose-pine-dawn rose-pine-dawn rose-pine-dawn faf4ed 575279 6e6986 286983 905809 74598f 905809 276965 9e465e
+dracula doom-dracula dracula 282a36 f8f8f2 a1a1a3 bd93f9 f1fa8c ff79c6 bd93f9 50fa7b ff5858
+solarized-light doom-solarized-light solarized-light fdf6e3 5e727a 6c716f 2075b0 8d6b00 c8337c 6368b4 687700 d3302d
+solarized-dark doom-solarized-dark-high-contrast solarized-dark 001e27 9cc2c3 69898c 3e88ce aa7e12 d55794 797ec9 6cbe6c dd575d
+solarized-dark-patched doom-solarized-dark solarized-dark 001e27 768789 758689 3e88ce aa7e12 d55794 797ec9 778e0c dd575d
+afterimage afterimage afterimage fff7fb 211522 796f78 1a478e 695000 623080 695000 175b36 881f3b
+aubade aubade aubade fbf6fb 3a3340 757078 4a3cc0 8c610c 8a4bc0 8c610c 2e7d6e c0303a
+outrun-electric doom-outrun-electric outrun-electric 0c0a20 f2f3f7 91919d 1ea8fc ffd400 ff2afc ffd400 a7da1e e83153
+hax0r-blue doom-winter-is-coming-dark-blue winteriscoming-blue 010515 11b7ff 2a7faa 6fd0ff fefefe 00b3f7 6fd0ff 6fd0ff c1e4ff
+atlas-ragnarok atlas-ragnarok atlas-ragnarok 000000 ffffff 949494 a0a0a0 93c5fd 3b82f6 508cff 99ffe4 ff8080
+black-metal doom-pine base16-black-metal 000000 c1c1c1 767676 aaaaaa dd9999 888888 aaaaaa bad4d4 dd9999
+rose-pine-moon gcca-rose-pine-moon rose-pine-moon 232136 e0def4 8d8ba0 9ccfd8 f6c177 c4a7e7 f6c177 4a96b5 eb6f92
+catppuccin-latte gcca-catppuccin-latte catppuccin-latte eff1f5 4c4f69 696a77 1c61e9 955f13 9f508a b74808 317b21 d20f39
+catppuccin-frappe gcca-catppuccin-frappe catppuccin-frappe 303446 c6d0f5 999fb7 8caaee e5c890 f4b8e4 ef9f76 a6d189 e78385
+catppuccin-macchiato gcca-catppuccin-macchiato catppuccin-macchiato 24273a cad3f5 8b91aa 8aadf4 eed49f f5bde6 f5a97f a6da95 ed8796
+gruvbox-light doom-gruvbox-light gruvbox-light fbf1c7 3c3836 706b5c 3c7476 8c6315 9a5575 8f3f71 6f6e13 cc241d
+tokyonight-day gcca-tokyonight-day tokyonight-day e1e2e7 365ebb 536184 2360b3 7a5e36 7b44c3 965027 506a34 bd204e
+tokyonight-storm gcca-tokyonight-storm tokyonight-storm 24283b c0caf5 8a91ad 7aa2f7 e0af68 bb9af7 ff9e64 9ece6a f7768e
+tokyonight-moon gcca-tokyonight-moon tokyonight-moon 222436 c8d3f5 878da7 82aaff ffc777 c099ff ff966c c3e88d ff757f
+nord doom-nord gcca-nord 2e3440 d8dee9 9a9faa 82a2c2 ebcb8b b894b1 b894b1 a3be8c d08c92
+nord-light doom-nord-light gcca-nord-light e5e9f0 414858 636770 54697d 76633d 795f74 795f74 5a6a4c 9b4f56
+kanagawa-wave gcca-kanagawa-wave gcca-kanagawa-wave 1f1f28 dcd7ba 8d8a7e 7e9cd8 c0a36e 957fb8 d27e99 76946a d16c6e
+kanagawa-dragon gcca-kanagawa-dragon gcca-kanagawa-dragon 181616 c5c9c5 818280 8ba4b0 c4b28a a292a3 c4b28a 8a9a7b c4746e
+kanagawa-lotus gcca-kanagawa-lotus gcca-kanagawa-lotus f2ecbc 545464 69675f 4c6899 6d683a 9c4f69 6d683a 596e3e b63a4c
+ayu-dark doom-ayu-dark gcca-ayu-dark 0b0e14 bfbdb6 7d7d7c 53bdfa f9af4f cda1fa f9af4f 7fd962 ea6c73
+ayu-mirage doom-ayu-mirage gcca-ayu-mirage 1f2430 cccac2 8d8e8e 6dcbfa facc6e dabafa facc6e 87d96c ed8274
+ayu-light doom-ayu-light gcca-ayu-light f8f9fa 5c6166 6d7072 2676ad 92692a 8361a5 92692a 467c2c b25253
+flexoki-dark gcca-flexoki-dark gcca-flexoki-dark 100f0f cecdc3 7f7e7a 4385be d0a215 ce5d97 d0a215 879a39 d35449
+flexoki-light gcca-flexoki-light gcca-flexoki-light fffcf0 100f0f 74726d 205ea6 906d01 a02f6f 906d01 627b0b af3029
+everforest-dark gcca-everforest-dark gcca-everforest-dark 232a2e d3c6aa 979387 7fbbb3 dbbc7f d699b6 dbbc7f a7c080 e67e80
+everforest-light gcca-everforest-light gcca-everforest-light efebd4 5c6a72 646864 4b6e6a 78643f 805c6d 78643f 5e6d46 985354
+modus-operandi modus-operandi gcca-modus-operandi ffffff 000000 707070 0031a9 6f5500 721045 6f5500 006800 a60000
+modus-vivendi modus-vivendi gcca-modus-vivendi 000000 ffffff 8f8f8f 2fafff d0bc00 feacd0 d0bc00 44bc44 ff5f59
+selenized-dark gcca-selenized-dark gcca-selenized-dark 103c48 adbcbc 8da4aa 58a3ff dbb32d bd96fa ed8649 75b938 ff746a
+selenized-light gcca-selenized-light gcca-selenized-light fbf3db 53676d 68716d 006dce 8d6900 805bbe b65213 367f00 d2212d
+selenized-black gcca-selenized-black gcca-selenized-black 181818 b9b9b9 818181 368aeb dbb32d a580e2 e67f43 70b433 ed4a46
+selenized-white gcca-selenized-white gcca-selenized-white ffffff 474747 767676 0064e4 996f00 7f51d6 d04a00 008400 d6000c
+modus-operandi-tinted modus-operandi-tinted gcca-modus-operandi-tinted fbf7f0 000000 595959 602938 6d5000 0031a9 531ab6 005000 8f1313 a60000
+modus-vivendi-tinted modus-vivendi-tinted gcca-modus-vivendi-tinted 0d0e1c ffffff 989898 f78fe7 d0bc00 79a8ff b6a0ff a0e0a0 ffbfbf ff5f59
+modus-operandi-deuteranopia modus-operandi-deuteranopia gcca-modus-operandi-deuteranopia ffffff 000000 595959 973300 695500 0000b0 003497 303099 553d00 973300
+modus-vivendi-deuteranopia modus-vivendi-deuteranopia gcca-modus-vivendi-deuteranopia 000000 ffffff 989898 ffa00f cabf00 00bcff 82b0ec c4d5ff d4d48f ffa00f
+modus-operandi-tritanopia modus-operandi-tritanopia gcca-modus-operandi-tritanopia ffffff 000000 595959 3f578f 721045 a0132f 00663f 005079 8f1313 b21100
+modus-vivendi-tritanopia modus-vivendi-tritanopia gcca-modus-vivendi-tritanopia 000000 ffffff 989898 4ae2ff feacd0 ff7f86 88ca9f 9fdfdf ffbfbf ff6740
+github-dark gcca-github-dark gcca-github-dark 0d1117 e6edf3 878c92 58a6ff d29922 bc8cff 79c0ff 3fb950 ff7b72
+github-light gcca-github-light gcca-github-light ffffff 1f2328 727477 0969da 4d2d00 8250df 0550ae 116329 cf222e
+zenburn doom-zenburn gcca-zenburn 3f3f3f dcdccc adada6 a6afb8 f0dfaf df96c8 f0dfaf 70bc96 baa9a9
+monokai-pro doom-monokai-pro gcca-monokai-pro 2d2a2e fcfcfa a1a0a0 fc9867 ffd866 ab9df2 ab9df2 a9dc76 ff6188

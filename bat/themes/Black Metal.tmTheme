@@ -9,12 +9,14 @@
 		<dict>
 			<key>settings</key>
 			<dict>
+				<key>gutterForeground</key>
+				<string>#767676</string>
 				<key>background</key>
 				<string>#000000</string>
 				<key>foreground</key>
 				<string>#c1c1c1</string>
 				<key>selection</key>
-				<string>#404040</string>
+				<string>#aaaaaa</string>
 			</dict>
 		</dict>
 		<dict>

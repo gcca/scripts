@@ -2,10 +2,30 @@
   features = side-by-side navigate decorations line-numbers
   dark = true
   syntax-theme = Outrun Electric
-  plus-style = "syntax #1d231b"
-  minus-style = "syntax #281025"
-  plus-emph-style = "syntax bold #343e19"
-  minus-emph-style = "syntax bold #46152b"
-  line-numbers-plus-style = "#a7da1e"
-  line-numbers-minus-style = "#e61f44"
-  file-style = "#1ea8fc" bold
+  keep-plus-minus-markers = true
+  plus-style = "syntax #1c1f20"
+  minus-style = "syntax #220e25"
+  plus-emph-style = "bold #0c0a20 #a7da1e"
+  minus-emph-style = "bold #0c0a20 #e83153"
+  line-numbers-plus-style = "#a7da1e bold"
+  line-numbers-minus-style = "#e83153 bold"
+  line-numbers-zero-style = "#91919d"
+  line-numbers-left-style = "#91919d"
+  line-numbers-right-style = "#91919d"
+  file-style = "#1ea8fc bold"
+  file-decoration-style = "#91919d ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#91919d box"
+  hunk-header-file-style = "#1ea8fc"
+  hunk-header-line-number-style = "#ffd400"
+  commit-style = "#ff2afc bold"
+  commit-decoration-style = "#ff2afc ol"
+
+[color "diff"]
+  old = "#e83153"
+  new = "#a7da1e"
+  frag = "#1ea8fc bold"
+  meta = "#f2f3f7 bold"
+  func = "#ffd400"
+  oldMoved = "#e83153 bold"
+  newMoved = "#a7da1e bold"

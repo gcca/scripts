@@ -5,20 +5,36 @@
 # Nvim colorschemes come from the Themes block (vim.pack.add) in <repo>/nvim/init.lua;
 # open nvim instances are switched live through their default server sockets.
 set -g __gcca_theme_rows \
-    "tokyonight"\t"tokyonight_night"\t"tokyonight-firefly"\t"tokyonight_night"\t"tokyonight.yml"\t"tokyonight.gitconfig"\t"doom-tokyo-night"\t"tokyonight-night" \
-    "catppuccin"\t"catppuccin-mocha"\t"Catppuccin Mocha"\t"Catppuccin Mocha"\t"catppuccin-mocha.yml"\t"catppuccin.gitconfig"\t"doom-catppuccin-mocha"\t"catppuccin-mocha" \
-    "gruvbox"\t"gruvbox_dark"\t"Gruvbox Dark"\t"gruvbox-dark"\t"gruvbox-dark.yml"\t"gruvbox.gitconfig"\t"doom-gruvbox"\t"gruvbox" \
-    "rose-pine"\t"rose-pine"\t"rose-pine-dawn"\t"TwoDark"\t"rose-pine.yml"\t"rose-pine.gitconfig"\t"-"\t"rose-pine-dawn" \
-    "dracula"\t"Dracula"\t"Dracula"\t"Dracula"\t"dracula.yml"\t"dracula.gitconfig"\t"doom-dracula"\t"dracula" \
-    "solarized-light"\t"iTerm2 Solarized Light"\t"solarized-light"\t"Solarized (light)"\t"solarized-light.yml"\t"solarized-light.gitconfig"\t"doom-solarized-light"\t"solarized-light" \
-    "solarized-dark"\t"Solarized Dark Higher Contrast"\t"solarized-dark"\t"Solarized (dark)"\t"solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark-high-contrast"\t"solarized-dark" \
-    "solarized-dark-patched"\t"Solarized Dark - Patched"\t"solarized-dark-patched"\t"Solarized (dark)"\t"solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark"\t"solarized-dark" \
-    "afterimage"\t"Afterimage"\t"afterimage"\t"Afterimage"\t"Afterimage.yaml"\t"afterimage.gitconfig"\t"afterimage"\t"afterimage" \
+    "tokyonight"\t"tokyonight_night"\t"tokyonight-firefly"\t"tokyonight_night"\t"gcca-tokyonight.yml"\t"tokyonight.gitconfig"\t"doom-tokyo-night"\t"tokyonight-night" \
+    "catppuccin"\t"catppuccin-mocha"\t"catppuccin"\t"Catppuccin Mocha"\t"gcca-catppuccin-mocha.yml"\t"catppuccin.gitconfig"\t"doom-catppuccin-mocha"\t"catppuccin-mocha" \
+    "gruvbox"\t"gruvbox_dark"\t"gruvbox"\t"gruvbox-dark"\t"gcca-gruvbox-dark.yml"\t"gruvbox.gitconfig"\t"doom-gruvbox"\t"gruvbox" \
+    "rose-pine"\t"rose-pine"\t"rose-pine"\t"Rose Pine"\t"gcca-rose-pine.yml"\t"rose-pine.gitconfig"\t"rose-pine"\t"rose-pine-main" \
+    "rose-pine-dawn"\t"rose-pine-dawn"\t"rose-pine-dawn"\t"Rose Pine Dawn"\t"gcca-rose-pine-dawn.yml"\t"rose-pine-dawn.gitconfig"\t"rose-pine-dawn"\t"rose-pine-dawn" \
+    "dracula"\t"Dracula"\t"dracula"\t"GCCA Dracula"\t"gcca-dracula.yml"\t"dracula.gitconfig"\t"doom-dracula"\t"dracula" \
+    "solarized-light"\t"iTerm2 Solarized Light"\t"solarized-light"\t"GCCA Solarized (light)"\t"solarized-light.yml"\t"solarized-light.gitconfig"\t"doom-solarized-light"\t"solarized-light" \
+    "solarized-dark"\t"Solarized Dark Higher Contrast"\t"solarized-dark"\t"GCCA Solarized (dark)"\t"gcca-solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark-high-contrast"\t"solarized-dark" \
+    "solarized-dark-patched"\t"Solarized Dark - Patched"\t"solarized-dark-patched"\t"GCCA Solarized (dark)"\t"gcca-solarized-dark.yml"\t"solarized.gitconfig"\t"doom-solarized-dark"\t"solarized-dark" \
+    "afterimage"\t"gcca-afterimage"\t"afterimage"\t"Afterimage"\t"Afterimage.yaml"\t"afterimage.gitconfig"\t"afterimage"\t"afterimage" \
     "aubade"\t"Aubade"\t"aubade"\t"Aubade"\t"aubade.yml"\t"aubade.gitconfig"\t"aubade"\t"aubade" \
     "outrun-electric"\t"outrun-electric"\t"outrun-electric"\t"Outrun Electric"\t"outrun-electric.yml"\t"outrun-electric.gitconfig"\t"doom-outrun-electric"\t"outrun-electric" \
     "hax0r-blue"\t"HaX0R_BLUE"\t"hax0r-blue"\t"Hax0R-Blue"\t"Hax0R-Blue.yaml"\t"hax0r-blue.gitconfig"\t"doom-winter-is-coming-dark-blue"\t"winteriscoming-blue" \
     "atlas-ragnarok"\t"atlas-ragnarok"\t"atlas-ragnarok"\t"Atlas Ragnarok"\t"atlas-ragnarok.yml"\t"atlas-ragnarok.gitconfig"\t"atlas-ragnarok"\t"atlas-ragnarok" \
     "black-metal"\t"black-metal"\t"black-metal"\t"Black Metal"\t"black-metal.yml"\t"black-metal.gitconfig"\t"doom-pine"\t"base16-black-metal"
+
+# Template-based presets reuse the editor names in the shared palette table.
+set -g __gcca_theme_repo (dirname (dirname (dirname (readlink -f (status filename)))))
+set -g __gcca_generated_presets
+begin
+    set -l palettes (command cat "$__gcca_theme_repo/theme-colors.txt")
+    while read -l line
+        string match -q '#*' -- $line; and continue
+        string split \t -- $line | read -fL id mode fish_theme
+        set -l row (string match -r "^$id .*" -- $palettes)
+        string split ' ' -- $row | read -fL preset emacs_theme nvim_theme colors
+        set -ga __gcca_generated_presets $id
+        set -ga __gcca_theme_rows (string join \t -- $id "$fish_theme" $id "GCCA-$id" "generated-$id.yml" "gcca-$id.gitconfig" $emacs_theme $nvim_theme)
+    end <"$__gcca_theme_repo/theme-templates/presets.tsv"
+end
 
 function _gcca-theme-ids
     for row in $__gcca_theme_rows
@@ -30,6 +46,8 @@ function _gcca-theme-row
     set -l id $argv[1]
     if test "$id" = solarized
         set id solarized-dark
+    else if test "$id" = selenized
+        set id selenized-dark
     end
     for row in $__gcca_theme_rows
         if test (string split -f1 \t -- $row) = "$id"
@@ -217,6 +235,8 @@ function _gcca-theme-link-fish -a theme
 end
 
 function _gcca-theme-check-fish -a theme
+    # Fish ships its default theme even without a user theme file.
+    test "$theme" = default; and return 0
     set -l dir (_gcca-theme-file fish-themes)
     set -l theme_file "$dir/$theme.theme"
     set -l own $__gcca_theme_repo/fish/themes/$theme.theme
@@ -265,6 +285,16 @@ function _gcca-theme-ghostty-entry
         return 2
     end
     if test (count $found) -eq 1
+        # Ghostty accepts absolute paths for themes outside its search directories.
+        if string match -q './*' -- "$found[1]"
+            set -l file "$__gcca_theme_repo/"(string sub -s 3 -- "$found[1]")
+            if not test -f "$file"; or not test -r "$file"
+                _gcca-theme-err "cannot read Ghostty theme $file"
+                return 2
+            end
+            echo "$file"
+            return 0
+        end
         echo $found[1]
         return 0
     end
@@ -323,7 +353,7 @@ function _gcca-theme-check-delta
     end
 end
 
-function _gcca-theme-render-fish -a fish_theme bat_theme
+function _gcca-theme-render-fish -a fish_theme bat_theme preset
     set -l file (_gcca-theme-file fish)
     _gcca-theme-require-file $file; or return 1
     set -l lines (_gcca-theme-lines $file); or return 1
@@ -359,7 +389,10 @@ function _gcca-theme-render-fish -a fish_theme bat_theme
     set new_region[5] (string join '' -- $indent '        set -g __gcca_fish_theme $theme')
     set new_region[6] (string join '' -- $indent '    end')
     set new_region[7] (string join '' -- $indent 'end')
-    set new_region[8] (string join '' -- $indent '#: }}} Theme')
+    set new_region[8] (string join '' -- $indent 'set -g __gcca_theme_repo (dirname (dirname (readlink -f (status filename))))')
+    set new_region[9] (string join '' -- $indent 'source "$__gcca_theme_repo/fish/contrast.fish"')
+    set new_region[10] (string join '' -- $indent '_gcca-contrast ' $preset)
+    set new_region[11] (string join '' -- $indent '#: }}} Theme')
     set -l bat_indent (string match -r -- '^\s*' $lines[$bat_i])
     set -l bat_line (string join '' -- $bat_indent 'set -x BAT_THEME ' (_gcca-theme-quote $bat_theme))
     set lines[$bat_i] $bat_line
@@ -373,7 +406,9 @@ end
 function _gcca-theme-render-emacs -a symbol
     # Built-in themes may live in Emacs's data directory.
     set -l found $HOME/.emacs.d/straight/build/*/$symbol-theme.el
-    if not test -f "$__gcca_theme_repo/emacs/themes/$symbol-theme.el"; and test (count $found) -eq 0
+    if not string match -qr '^modus-(operandi|vivendi)(-tinted|-deuteranopia|-tritanopia)?$' -- $symbol
+        and not test -f "$__gcca_theme_repo/emacs/themes/$symbol-theme.el"
+        and test (count $found) -eq 0
         _gcca-theme-err "warning: emacs theme $symbol not found in <repo>/emacs/themes or straight/build"
     end
     _gcca-theme-render-line (_gcca-theme-file emacs) \
@@ -467,13 +502,13 @@ function _gcca-theme-choose
     end
     string split \t -- $row | read -fL id fish_theme ghostty_id bat_theme eza_theme delta_theme emacs_theme nvim_theme
 
-    # Validate all targets and prepare their contents before touching any files.
+    # Validate targets before changing the active preset.
     if not type -q fish_config
         _gcca-theme-err "fish_config is required"
         return 1
     end
     _gcca-theme-check-fish $fish_theme; or return 1
-    set -l fish_lines (_gcca-theme-render-fish $fish_theme $bat_theme); or return 1
+    set -l fish_lines (_gcca-theme-render-fish $fish_theme $bat_theme $id); or return 1
 
     set -l ghostty_file (_gcca-theme-file ghostty)
     set -l toml (_gcca-theme-file ghostty-toml)
@@ -490,6 +525,35 @@ function _gcca-theme-choose
     end
     set -l ghostty_lines (_gcca-theme-render-line $ghostty_file '^theme = .*$' 'ghostty theme' "theme = $ghostty_theme"); or return 1
 
+    set -l palette (string match -r "^$id .*" <"$__gcca_theme_repo/theme-colors.txt")
+    test (count $palette) = 1; or return 1
+    string split ' ' -- $palette | read -fL preset emacs nvim bg fg muted selection current other number added removed
+    # Replace only the settings owned by this function.
+    set -l start (contains -i -- '# gcca-theme highlights' $ghostty_lines)
+    set -l finish (contains -i -- '# end gcca-theme highlights' $ghostty_lines)
+    if test -n "$start"; or test -n "$finish"
+        if test -z "$start"; or test -z "$finish"; or test $finish -le $start
+            _gcca-theme-err "invalid Ghostty highlight block"
+            return 1
+        end
+        set -e ghostty_lines[$start..$finish]
+    end
+    set -a ghostty_lines '# gcca-theme highlights'
+    if contains -- $id solarized-light solarized-dark-patched
+        set -a ghostty_lines "foreground = #$fg"
+    end
+    for key in selection search search-selected
+        set -l fill $selection
+        test $key = search; and set fill $other
+        test $key = search-selected; and set fill $current
+        set -a ghostty_lines "$key-foreground = #$bg" "$key-background = #$fill"
+    end
+
+    set -a ghostty_lines '# end gcca-theme highlights'
+    # Materialize the shared templates before validating their link targets.
+    if contains -- $id $__gcca_generated_presets
+        command python3 "$__gcca_theme_repo/theme-templates/render.py"; or return 1
+    end
     _gcca-theme-check-eza $eza_theme; or return 1
     _gcca-theme-check-delta $delta_theme; or return 1
     set -l emacs_lines
@@ -508,7 +572,7 @@ function _gcca-theme-choose
         end
         set -l fallback_notice "No syntaxes were found in '*', using the default set."
         # Listing can build the cache too, with its progress sent to stderr.
-        if not contains -- "$bat_theme" (bat --list-themes 2>| string match -v "$fallback_notice" >&2)
+        if test "$__gcca_theme_repo/bat/themes/$bat_theme.tmTheme" -nt (bat --cache-dir)/themes.bin; or not contains -- "$bat_theme" (bat --list-themes 2>| string match -v "$fallback_notice" >&2)
             bat cache --build | string match -v "$fallback_notice"
             test $pipestatus[1] -eq 0; or return 1
             contains -- "$bat_theme" (bat --list-themes 2>| string match -v "$fallback_notice" >&2); or begin
@@ -542,6 +606,7 @@ function _gcca-theme-choose
         _gcca-theme-err "fish_config could not apply $fish_theme after writing configuration"
         set failed 1
     end
+    _gcca-contrast $id; or set failed 1
     set -gx BAT_THEME $bat_theme
     _gcca-theme-load-emacs $emacs_theme; or set failed 1
     _gcca-theme-load-nvim $nvim_theme; or set failed 1
@@ -592,7 +657,7 @@ function gcca-theme -d "Apply a named theme preset to fish, bat, Ghostty, eza, d
     end
 end
 
-set -g __gcca_theme_repo (dirname (dirname (dirname (readlink -f (status filename)))))
+source "$__gcca_theme_repo/fish/contrast.fish"
 
 complete -c gcca-theme -f -n __fish_use_subcommand -a 'list show choose'
 complete -c gcca-theme -f -n '__fish_seen_subcommand_from show choose' -a '(_gcca-theme-ids)'

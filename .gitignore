@@ -3,3 +3,8 @@ __pycache__
 .grok/
 GROK.md
 .DS_Store
+
+# Rebuilt by theme-templates/render.py on preset selection
+/bat/themes/GCCA-*.tmTheme
+/delta/themes/gcca-*.gitconfig
+/eza/themes/generated-*.yml

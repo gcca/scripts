@@ -1,0 +1,31 @@
+[delta]
+  features = side-by-side navigate decorations line-numbers
+  light = true
+  syntax-theme = Rose Pine Dawn
+  keep-plus-minus-markers = true
+  plus-style = "syntax #e9efea"
+  minus-style = "syntax #f7e7e6"
+  plus-emph-style = "bold #faf4ed #276965"
+  minus-emph-style = "bold #faf4ed #9e465e"
+  line-numbers-plus-style = "#276965 bold"
+  line-numbers-minus-style = "#9e465e bold"
+  line-numbers-zero-style = "#6e6986"
+  line-numbers-left-style = "#6e6986"
+  line-numbers-right-style = "#6e6986"
+  file-style = "#286983 bold"
+  file-decoration-style = "#6e6986 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#6e6986 box"
+  hunk-header-file-style = "#286983"
+  hunk-header-line-number-style = "#905809"
+  commit-style = "#74598f bold"
+  commit-decoration-style = "#74598f ol"
+
+[color "diff"]
+  old = "#9e465e"
+  new = "#276965"
+  frag = "#286983 bold"
+  meta = "#575279 bold"
+  func = "#905809"
+  oldMoved = "#9e465e bold"
+  newMoved = "#276965 bold"

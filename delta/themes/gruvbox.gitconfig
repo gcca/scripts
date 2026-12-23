@@ -1,6 +1,31 @@
-# gcca-theme delta theme: gruvbox
-# Linked as ~/.config/delta/theme.gitconfig and included by ~/.gitconfig after [delta].
 [delta]
-  features = side-by-side navigate decorations line-numbers gruvmax-fang
+  features = side-by-side navigate decorations line-numbers
   dark = true
   syntax-theme = gruvbox-dark
+  keep-plus-minus-markers = true
+  plus-style = "syntax #333327"
+  minus-style = "syntax #3a2f2f"
+  plus-emph-style = "bold #282828 #98971a"
+  minus-emph-style = "bold #282828 #de716c"
+  line-numbers-plus-style = "#98971a bold"
+  line-numbers-minus-style = "#de716c bold"
+  line-numbers-zero-style = "#999078"
+  line-numbers-left-style = "#999078"
+  line-numbers-right-style = "#999078"
+  file-style = "#63999b bold"
+  file-decoration-style = "#999078 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#999078 box"
+  hunk-header-file-style = "#63999b"
+  hunk-header-line-number-style = "#d3869b"
+  commit-style = "#be7d9b bold"
+  commit-decoration-style = "#be7d9b ol"
+
+[color "diff"]
+  old = "#de716c"
+  new = "#98971a"
+  frag = "#63999b bold"
+  meta = "#ebdbb2 bold"
+  func = "#d79921"
+  oldMoved = "#de716c bold"
+  newMoved = "#98971a bold"

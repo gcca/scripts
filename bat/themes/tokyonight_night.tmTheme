@@ -21,15 +21,15 @@
 				<key>caret</key>
 				<string>#DBC08A</string>
 				<key>findHighlight</key>
-				<string>#ffa300</string>
+				<string>#e0af68</string>
 				<key>findHighlightForeground</key>
-				<string>#000000</string>
+				<string>#1a1b26</string>
 				<key>foreground</key>
 				<string>#c0caf5</string>
 				<key>guide</key>
 				<string>#4f4f5e40</string>
 				<key>gutterForeground</key>
-				<string>#3b415caa</string>
+				<string>#7d83a0aa</string>
 				<key>inactiveSelection</key>
 				<string>#282833</string>
 				<key>invisibles</key>
@@ -37,7 +37,7 @@
 				<key>lineHighlight</key>
 				<string>#00000030</string>
 				<key>selection</key>
-				<string>#9D599D40</string>
+				<string>#7aa2f740</string>
 				<key>selectionBorder</key>
 				<string>#9D599D</string>
 				<key>shadow</key>
@@ -67,7 +67,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#565f89</string>
+				<string>#6a7297</string>
 			</dict>
 		</dict>
 		<dict>
@@ -78,7 +78,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#565f89</string>
+				<string>#6a7297</string>
 			</dict>
 		</dict>
 		<dict>
@@ -310,7 +310,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#ba3c97</string>
+				<string>#bd449b</string>
 			</dict>
 		</dict>
 		<dict>
@@ -343,7 +343,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#7DCFFF</string>
+				<string>#7dcfff</string>
 			</dict>
 		</dict>
 		<dict>
@@ -807,7 +807,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#914c54</string>
+				<string>#9f636a</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1093,7 +1093,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#4E5579</string>
+				<string>#6c7290</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1232,7 +1232,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#4e5579</string>
+				<string>#6c7290</string>
 			</dict>
 		</dict>
 		<dict>
@@ -1278,7 +1278,7 @@
 				<key>fontStyle</key>
 				<string>bold</string>
 				<key>foreground</key>
-				<string>#444b6a</string>
+				<string>#6d738b</string>
 			</dict>
 		</dict>
 		<dict>

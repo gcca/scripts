@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = Afterimage
+theme = Selenized Light
 
 scrollback-limit = 50000000
 
@@ -12,21 +12,23 @@ cursor-style-blink         = true
 shell-integration          = fish
 shell-integration-features = no-cursor,no-title
 
-macos-titlebar-style        = transparent
+macos-titlebar-style        = tabs
 macos-non-native-fullscreen = false
-macos-window-buttons        = visible
+macos-window-buttons        = hidden
+
 
 window-save-state        = never
-window-width             = 109
-window-height            = 30
-window-position-x        = 340
-window-position-y        = 90
+# window-width             = 109
+# window-height            = 30
+# window-position-x        = 340
+# window-position-y        = 90
 window-inherit-font-size = false
 # window-padding-x         = 8
 # window-padding-y         = 8
-# window-padding-balance   = true
+window-padding-balance   = true
 # window-padding-color     = extend
 # minimum-contrast         = 1.1
+maximize                 = true
 
 quit-after-last-window-closed = true
 confirm-close-surface         = true
@@ -36,10 +38,10 @@ confirm-close-surface         = true
 # font-family            = "IosevkaTerm Nerd Font Mono"
 font-family            = "Fira Code"
 font-style             = "Medium"
-font-size              = 13
+font-size              = 14
 # font-feature           = calt
 font-thicken           = true
-font-thicken-strength  = 1
+font-thicken-strength  = 255
 # foreground              = #ffffff
 
 copy-on-select          = true
@@ -60,3 +62,11 @@ macos-option-as-alt = left
 
 keybind = ctrl+super+shift+[=move_tab:-1
 keybind = ctrl+super+shift+]=move_tab:1
+# gcca-theme highlights
+selection-foreground = #fbf3db
+selection-background = #006dce
+search-foreground = #fbf3db
+search-background = #805bbe
+search-selected-foreground = #fbf3db
+search-selected-background = #8d6900
+# end gcca-theme highlights

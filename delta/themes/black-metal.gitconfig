@@ -2,10 +2,30 @@
   features = side-by-side navigate decorations line-numbers
   dark = true
   syntax-theme = Black Metal
-  plus-style = "syntax #182727"
-  minus-style = "syntax #321e21"
-  plus-emph-style = "syntax bold #27433e"
-  minus-emph-style = "syntax bold #503135"
-  line-numbers-plus-style = "#dd9999"
-  line-numbers-minus-style = "#a06666"
-  file-style = "#aaaaaa" bold
+  keep-plus-minus-markers = true
+  plus-style = "syntax #131515"
+  minus-style = "syntax #160f0f"
+  plus-emph-style = "bold #000000 #bad4d4"
+  minus-emph-style = "bold #000000 #dd9999"
+  line-numbers-plus-style = "#bad4d4 bold"
+  line-numbers-minus-style = "#dd9999 bold"
+  line-numbers-zero-style = "#767676"
+  line-numbers-left-style = "#767676"
+  line-numbers-right-style = "#767676"
+  file-style = "#aaaaaa bold"
+  file-decoration-style = "#767676 ul"
+  hunk-header-style = file line-number syntax
+  hunk-header-decoration-style = "#767676 box"
+  hunk-header-file-style = "#aaaaaa"
+  hunk-header-line-number-style = "#aaaaaa"
+  commit-style = "#888888 bold"
+  commit-decoration-style = "#888888 ol"
+
+[color "diff"]
+  old = "#dd9999"
+  new = "#bad4d4"
+  frag = "#aaaaaa bold"
+  meta = "#c1c1c1 bold"
+  func = "#dd9999"
+  oldMoved = "#dd9999 bold"
+  newMoved = "#bad4d4 bold"

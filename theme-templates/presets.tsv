@@ -1,0 +1,37 @@
+# preset	mode	fish
+rose-pine-moon	dark	rose-pine-moon
+catppuccin-latte	light	catppuccin-latte
+catppuccin-frappe	dark	catppuccin-frappe
+catppuccin-macchiato	dark	catppuccin-macchiato
+gruvbox-light	light	gruvbox_light
+tokyonight-day	light	tokyonight-day
+tokyonight-storm	dark	tokyonight-storm
+tokyonight-moon	dark	default
+nord	dark	nord
+nord-light	light	nord-light
+kanagawa-wave	dark	default
+kanagawa-dragon	dark	default
+kanagawa-lotus	light	default
+ayu-dark	dark	ayu
+ayu-mirage	dark	Ayu Mirage
+ayu-light	light	ayu_light
+flexoki-dark	dark	flexoki-dark
+flexoki-light	light	flexoki-light
+everforest-dark	dark	default
+everforest-light	light	default
+modus-operandi	light	default
+modus-vivendi	dark	default
+selenized-dark	dark	default
+selenized-light	light	default
+selenized-black	dark	default
+selenized-white	light	default
+modus-operandi-tinted	light	default
+modus-vivendi-tinted	dark	default
+modus-operandi-deuteranopia	light	default
+modus-vivendi-deuteranopia	dark	default
+modus-operandi-tritanopia	light	default
+modus-vivendi-tritanopia	dark	default
+github-dark	dark	GitHub Dark
+github-light	light	Github
+zenburn	dark	Zenburn
+monokai-pro	dark	default
