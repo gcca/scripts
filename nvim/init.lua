@@ -543,7 +543,7 @@ for _, k in ipairs({
 end
 --: }}} Snacks
 
-vim.cmd.colorscheme("gcca-selenized-light")
+vim.cmd.colorscheme("gcca-kanagawa-wave")
 
 --: {{{ Status Sign Fold Nr
 

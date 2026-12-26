@@ -442,6 +442,31 @@ walk the history."
 (keymap-global-set "S-<down>" #'windmove-down)
 (setq windmove-wrap-around t)
 
+;; Move the current line: M-<up/down>.
+(defun gcca/move-line-up ()
+  "Move the current line up, keeping point's column."
+  (interactive "*")
+  (let ((col (current-column)))
+    (when (= (pos-bol) (point-min))
+      (user-error "Already on the first line"))
+    (transpose-lines 1)
+    (forward-line -2)
+    (move-to-column col)))
+
+(defun gcca/move-line-down ()
+  "Move the current line down, keeping point's column."
+  (interactive "*")
+  (let ((col (current-column)))
+    (when (save-excursion (or (/= (forward-line 1) 0) (eobp)))
+      (user-error "Already on the last line"))
+    (forward-line 1)
+    (transpose-lines 1)
+    (forward-line -1)
+    (move-to-column col)))
+
+(keymap-global-set "M-<up>" #'gcca/move-line-up)
+(keymap-global-set "M-<down>" #'gcca/move-line-down)
+
 ;;;; File navigation
 
 (defun gcca/ff-find-other-file (&optional in-other-window)

@@ -33,9 +33,9 @@ function _dg_environment
                 return
             end
         end
-        echo "dg: invalid environment in $PWD/.pdm-python, falling back to e/13" >&2
+        echo "dg: invalid environment in $PWD/.pdm-python, falling back to e/15" >&2
     end
-    echo "$HOME/Developer/e/13"
+    echo "$HOME/Developer/e/15"
 end
 
 function _dg_preview -a project

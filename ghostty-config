@@ -3,7 +3,7 @@
 
 command = direct:/opt/homebrew/bin/fish -lP
 
-theme = Selenized Light
+theme = Kanagawa Wave
 
 scrollback-limit = 50000000
 
@@ -37,11 +37,11 @@ confirm-close-surface         = true
 # font-style             = "Medium"
 # font-family            = "IosevkaTerm Nerd Font Mono"
 font-family            = "Fira Code"
-font-style             = "Medium"
-font-size              = 14
+font-style             = "Retina"
+font-size              = 13
 # font-feature           = calt
 font-thicken           = true
-font-thicken-strength  = 255
+font-thicken-strength  = 10
 # foreground              = #ffffff
 
 copy-on-select          = true
@@ -63,10 +63,10 @@ macos-option-as-alt = left
 keybind = ctrl+super+shift+[=move_tab:-1
 keybind = ctrl+super+shift+]=move_tab:1
 # gcca-theme highlights
-selection-foreground = #fbf3db
-selection-background = #006dce
-search-foreground = #fbf3db
-search-background = #805bbe
-search-selected-foreground = #fbf3db
-search-selected-background = #8d6900
+selection-foreground = #1f1f28
+selection-background = #7e9cd8
+search-foreground = #1f1f28
+search-background = #957fb8
+search-selected-foreground = #1f1f28
+search-selected-background = #c0a36e
 # end gcca-theme highlights

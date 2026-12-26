@@ -5,7 +5,7 @@
 # gcca-theme resolves ./ paths relative to this repository before writing the config.
 # Names seen but never saved as a full theme line: Rapture, Shaman, Under The Sea.
 
-active = "selenized-light"
+active = "kanagawa-wave"
 
 [themes]
 rose-pine = "Rose Pine"

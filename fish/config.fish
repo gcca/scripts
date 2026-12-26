@@ -24,7 +24,7 @@ if status is-interactive
     end
     set -g __gcca_theme_repo (dirname (dirname (readlink -f (status filename))))
     source "$__gcca_theme_repo/fish/contrast.fish"
-    _gcca-contrast selenized-light
+    _gcca-contrast kanagawa-wave
     #: }}} Theme
 
     if command -q starship
@@ -47,7 +47,7 @@ if status is-interactive
     #: }}} Env&Vars
 
     #: {{{ Default Python venv
-    set -l __default_venv "$HOME/Developer/e/13"
+    set -l __default_venv "$HOME/Developer/e/15"
     if test -d "$__default_venv"; and test -f "$__default_venv/bin/activate.fish"
         if not set -q VIRTUAL_ENV; or test "$VIRTUAL_ENV" != "$__default_venv"
             source "$__default_venv/bin/activate.fish"
@@ -67,7 +67,7 @@ if status is-interactive
 
     #: {{{ Bat
     if command -q bat
-        set -x BAT_THEME 'GCCA-selenized-light'
+        set -x BAT_THEME 'GCCA-kanagawa-wave'
         set -x BAT_STYLE 'numbers,changes,header'
         alias cat='bat'
     end
